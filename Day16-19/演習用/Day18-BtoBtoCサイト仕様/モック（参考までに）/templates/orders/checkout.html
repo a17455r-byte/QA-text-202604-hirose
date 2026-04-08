@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>購入手続き - ECモール</title>
+    <link rel="stylesheet" th:href="@{/css/common.css}">
+    <style>
+        .checkout-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+        .checkout-section {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .section-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #007bff;
+        }
+        .order-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid #ddd;
+        }
+        .order-item:last-child {
+            border-bottom: none;
+        }
+        .order-item-image {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+        .address-item {
+            padding: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+            cursor: pointer;
+        }
+        .address-item.selected {
+            border-color: #007bff;
+            background: #f0f8ff;
+        }
+        .payment-item {
+            padding: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+            cursor: pointer;
+        }
+        .payment-item.selected {
+            border-color: #007bff;
+            background: #f0f8ff;
+        }
+        .summary-box {
+            position: sticky;
+            top: 100px;
+        }
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #ddd;
+        }
+        .summary-row.total {
+            font-size: 1.3rem;
+            font-weight: bold;
+            border-bottom: 2px solid #333;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div th:replace="~{layout/base :: header}"></div>
+    
+    <div class="container">
+        <h1 style="margin-bottom: 2rem;">購入手続き</h1>
+        
+        <div class="checkout-container">
+            <div>
+                <!-- 注文内容確認 -->
+                <div class="checkout-section">
+                    <h2 class="section-title">注文内容</h2>
+                    <div class="order-item" th:each="item : ${orderItems}">
+                        <img th:src="@{/images/products/} + ${item.product.imageUrl}" alt="商品画像" class="order-item-image" th:onerror="this.src='/images/placeholder.png'">
+                        <div style="flex: 1;">
+                            <div th:text="${item.product.name}">商品名</div>
+                            <div th:text="'数量: ' + ${item.quantity}">数量: 1</div>
+                            <div th:text="'¥' + ${#numbers.formatDecimal(item.subtotal, 0, 'COMMA', 0, 'POINT')}">¥10,000</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 配送先住所 -->
+                <div class="checkout-section">
+                    <h2 class="section-title">配送先住所</h2>
+                    <div class="address-item" th:each="address : ${addresses}">
+                        <input type="radio" name="address" th:value="${address.id}" th:checked="${address.isDefault}">
+                        <div style="margin-left: 1.5rem;">
+                            <div th:text="${address.recipientName}">宛名</div>
+                            <div th:text="${address.fullAddress}">住所</div>
+                            <div th:text="${address.phoneNumber}">電話番号</div>
+                        </div>
+                    </div>
+                    <a th:href="@{/user/addresses/new}" class="btn btn-secondary">新規登録</a>
+                </div>
+                
+                <!-- 決済方法 -->
+                <div class="checkout-section">
+                    <h2 class="section-title">決済方法</h2>
+                    <div class="payment-item" th:each="payment : ${paymentMethods}">
+                        <input type="radio" name="payment" th:value="${payment.id}" th:checked="${payment.isDefault}">
+                        <div style="margin-left: 1.5rem;">
+                            <div th:text="${payment.type}">クレジットカード</div>
+                            <div th:if="${payment.type == 'クレジットカード'}" th:text="'**** **** **** ' + ${payment.last4Digits}">**** **** **** 1234</div>
+                        </div>
+                    </div>
+                    <a th:href="@{/user/payment-methods/new}" class="btn btn-secondary">新規登録</a>
+                </div>
+                
+                <!-- クーポン・ポイント -->
+                <div class="checkout-section">
+                    <h2 class="section-title">クーポン・ポイント</h2>
+                    <div class="form-group">
+                        <label class="form-label">クーポンコード</label>
+                        <input type="text" class="form-control" placeholder="クーポンコードを入力">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">ポイント利用</label>
+                        <div>利用可能ポイント: <span th:text="${availablePoints}">1,000</span>pt</div>
+                        <input type="number" class="form-control" placeholder="利用ポイント" min="0" th:max="${availablePoints}">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 注文合計 -->
+            <div class="summary-box">
+                <div class="checkout-section">
+                    <h2 class="section-title">注文合計</h2>
+                    <div class="summary-row">
+                        <span>小計</span>
+                        <span th:text="'¥' + ${#numbers.formatDecimal(subtotal, 0, 'COMMA', 0, 'POINT')}">¥30,000</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>送料</span>
+                        <span th:text="'¥' + ${#numbers.formatDecimal(shippingFee, 0, 'COMMA', 0, 'POINT')}">¥500</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>割引額</span>
+                        <span th:text="'-¥' + ${#numbers.formatDecimal(discount, 0, 'COMMA', 0, 'POINT')}">-¥0</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>使用ポイント</span>
+                        <span th:text="'-' + ${usedPoints} + 'pt'">-0pt</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>合計</span>
+                        <span th:text="'¥' + ${#numbers.formatDecimal(total, 0, 'COMMA', 0, 'POINT')}">¥30,500</span>
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 1.5rem;">注文を確定する</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div th:replace="~{layout/base :: footer}"></div>
+</body>
+</html>
+

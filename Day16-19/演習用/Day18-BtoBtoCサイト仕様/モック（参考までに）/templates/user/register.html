@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新規登録 - ECモール</title>
+    <link rel="stylesheet" th:href="@{/css/common.css}">
+    <style>
+        .register-container {
+            max-width: 500px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        .register-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 1.5rem;
+        }
+        .checkbox-group {
+            margin: 1.5rem 0;
+        }
+        .checkbox-group input[type="checkbox"] {
+            margin-right: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div th:replace="~{layout/base :: header}"></div>
+    
+    <div class="register-container">
+        <h1 class="register-title">新規登録</h1>
+        
+        <form th:action="@{/register}" method="post" th:object="${registerForm}">
+            <div class="form-group">
+                <label class="form-label" for="email">メールアドレス</label>
+                <input type="email" id="email" th:field="*{email}" class="form-control" required>
+                <div th:if="${#fields.hasErrors('email')}" class="form-error" th:errors="*{email}"></div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label" for="password">パスワード</label>
+                <input type="password" id="password" th:field="*{password}" class="form-control" required>
+                <div th:if="${#fields.hasErrors('password')}" class="form-error" th:errors="*{password}"></div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label" for="passwordConfirm">パスワード確認</label>
+                <input type="password" id="passwordConfirm" th:field="*{passwordConfirm}" class="form-control" required>
+                <div th:if="${#fields.hasErrors('passwordConfirm')}" class="form-error" th:errors="*{passwordConfirm}"></div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label" for="name">氏名</label>
+                <input type="text" id="name" th:field="*{name}" class="form-control" required>
+                <div th:if="${#fields.hasErrors('name')}" class="form-error" th:errors="*{name}"></div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label" for="phone">電話番号（任意）</label>
+                <input type="tel" id="phone" th:field="*{phone}" class="form-control">
+                <div th:if="${#fields.hasErrors('phone')}" class="form-error" th:errors="*{phone}"></div>
+            </div>
+            
+            <div class="checkbox-group">
+                <label>
+                    <input type="checkbox" th:field="*{agreeTerms}" required>
+                    利用規約に同意する
+                </label>
+                <div th:if="${#fields.hasErrors('agreeTerms')}" class="form-error" th:errors="*{agreeTerms}"></div>
+            </div>
+            
+            <button type="submit" class="btn btn-primary" style="width: 100%;">登録</button>
+        </form>
+    </div>
+    
+    <div th:replace="~{layout/base :: footer}"></div>
+</body>
+</html>
+

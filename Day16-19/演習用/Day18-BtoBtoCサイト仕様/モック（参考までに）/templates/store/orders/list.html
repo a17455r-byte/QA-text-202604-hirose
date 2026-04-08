@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>注文管理 - ECモール</title>
+    <link rel="stylesheet" th:href="@{/css/common.css}">
+    <style>
+        .page-header {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+        .filter-bar {
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        .order-table {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.875rem;
+        }
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+        .status-confirmed {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+        .status-shipped {
+            background: #d4edda;
+            color: #155724;
+        }
+        .status-cancelled {
+            background: #f8d7da;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+    <div th:replace="~{layout/base :: header}"></div>
+    
+    <div class="container">
+        <div class="page-header">
+            <h1>注文管理</h1>
+        </div>
+        
+        <div class="filter-bar">
+            <label>ステータス:</label>
+            <select class="form-control" style="width: auto;">
+                <option>すべて</option>
+                <option>受注済み</option>
+                <option>発送済み</option>
+                <option>キャンセル</option>
+            </select>
+            <button class="btn btn-secondary">一括更新</button>
+        </div>
+        
+        <div class="order-table">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th><input type="checkbox"></th>
+                        <th>注文番号</th>
+                        <th>注文日時</th>
+                        <th>購入者名</th>
+                        <th>商品サマリー</th>
+                        <th>合計金額</th>
+                        <th>ステータス</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="order : ${orders}">
+                        <td><input type="checkbox" th:value="${order.id}"></td>
+                        <td th:text="${order.orderNumber}">ORD1234567890</td>
+                        <td th:text="${#temporals.format(order.orderDate, 'yyyy/MM/dd HH:mm')}">2024/01/15 10:30</td>
+                        <td th:text="${order.user.name}">山田太郎</td>
+                        <td th:text="${order.itemSummary}">商品A × 2</td>
+                        <td th:text="'¥' + ${#numbers.formatDecimal(order.totalAmount, 0, 'COMMA', 0, 'POINT')}">¥10,000</td>
+                        <td>
+                            <span class="status-badge" th:classappend="'status-' + ${order.status.toLowerCase()}" th:text="${order.status}">受注済み</span>
+                        </td>
+                        <td>
+                            <a th:href="@{/store/orders/{orderNumber}(orderNumber=${order.orderNumber})}" class="btn btn-secondary">詳細</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <div th:replace="~{layout/base :: footer}"></div>
+</body>
+</html>
+

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>カート - ECモール</title>
+    <link rel="stylesheet" th:href="@{/css/common.css}">
+    <style>
+        .cart-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .cart-header {
+            background: linear-gradient(135deg, #FF6B35 0%, #E55A2B 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 24px rgba(255, 107, 53, 0.3);
+        }
+        .cart-header h1 {
+            font-size: 2rem;
+            font-weight: 900;
+            margin: 0;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .store-group {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border: 2px solid #FFF4F0;
+        }
+        .store-name {
+            font-size: 1.4rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid #FF6B35;
+            color: #2C2C2C;
+        }
+        .cart-item {
+            display: grid;
+            grid-template-columns: 120px 1fr auto auto auto;
+            gap: 1.5rem;
+            align-items: center;
+            padding: 1.5rem 0;
+            border-bottom: 2px solid #FFF4F0;
+            transition: all 0.3s;
+        }
+        .cart-item:hover {
+            background: #FFF4F0;
+            border-radius: 12px;
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+        .item-image {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        .item-image:hover {
+            transform: scale(1.05);
+        }
+        .item-info {
+            flex: 1;
+        }
+        .item-name {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+            color: #2C2C2C;
+        }
+        .item-price {
+            color: #FF6B35;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        .quantity-input {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .quantity-input button {
+            width: 36px;
+            height: 36px;
+            border: 2px solid #FF6B35;
+            background: white;
+            color: #FF6B35;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+        .quantity-input button:hover {
+            background: #FF6B35;
+            color: white;
+            transform: scale(1.1);
+        }
+        .quantity-input input {
+            width: 70px;
+            padding: 0.5rem;
+            text-align: center;
+            border: 2px solid #E8E8E8;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+        .quantity-input input:focus {
+            outline: none;
+            border-color: #FF6B35;
+            box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.2);
+        }
+        .item-subtotal {
+            font-weight: 800;
+            min-width: 120px;
+            text-align: right;
+            font-size: 1.2rem;
+            color: #2C2C2C;
+        }
+        .cart-summary {
+            background: linear-gradient(135deg, white 0%, #FFF4F0 100%);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-top: 2rem;
+            box-shadow: 0 8px 24px rgba(255, 107, 53, 0.15);
+            border: 2px solid #FF6B35;
+        }
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem 0;
+            border-bottom: 2px solid #FFF4F0;
+            font-size: 1.1rem;
+        }
+        .summary-row.total {
+            font-size: 1.5rem;
+            font-weight: 900;
+            border-bottom: 3px solid #FF6B35;
+            color: #FF6B35;
+            margin-top: 0.5rem;
+        }
+        .warning-message {
+            background: linear-gradient(135deg, #FFF4F0 0%, #FFE8E0 100%);
+            border: 3px solid #FFD23F;
+            color: #856404;
+            padding: 1.2rem 1.5rem;
+            border-radius: 16px;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(255, 210, 63, 0.3);
+            font-size: 1.05rem;
+        }
+    </style>
+</head>
+<body>
+    <div th:replace="~{layout/base :: header}"></div>
+    
+    <div class="container cart-container">
+        <div class="cart-header">
+            <h1>ショッピングカート</h1>
+        </div>
+        
+        <!-- 異なる店舗の商品が混在する場合の警告 -->
+        <div class="warning-message" th:if="${hasMultipleStores}">
+            ⚠️ 異なる店舗の商品は別々に購入手続きが必要です
+        </div>
+        
+        <!-- 店舗ごとのグループ表示 -->
+        <div class="store-group" th:each="storeGroup : ${cartItemsByStore}">
+            <div class="store-name" th:text="${storeGroup.store.name}">店舗名</div>
+            
+            <div class="cart-item" th:each="item : ${storeGroup.items}">
+                <img th:src="@{/images/products/} + ${item.product.imageUrl}" alt="商品画像" class="item-image" th:onerror="this.src='/images/placeholder.png'">
+                <div class="item-info">
+                    <div class="item-name" th:text="${item.product.name}">商品名</div>
+                    <div class="item-price" th:text="'¥' + ${#numbers.formatDecimal(item.product.price, 0, 'COMMA', 0, 'POINT')}">¥10,000</div>
+                </div>
+                <div class="quantity-input">
+                    <button onclick="decreaseQuantity(this)">-</button>
+                    <input type="number" th:value="${item.quantity}" min="1" th:data-item-id="${item.id}">
+                    <button onclick="increaseQuantity(this)">+</button>
+                </div>
+                <div class="item-subtotal" th:text="'¥' + ${#numbers.formatDecimal(item.subtotal, 0, 'COMMA', 0, 'POINT')}">¥10,000</div>
+                <button class="btn btn-danger" th:onclick="'deleteItem(' + ${item.id} + ')'">削除</button>
+            </div>
+            
+            <div style="text-align: right; margin-top: 1rem;">
+                <a th:href="@{/orders/checkout?storeId={id}(id=${storeGroup.store.id})}" class="btn btn-primary">購入手続きへ</a>
+            </div>
+        </div>
+        
+        <!-- カート合計 -->
+        <div class="cart-summary">
+            <div class="summary-row">
+                <span>小計</span>
+                <span th:text="'¥' + ${#numbers.formatDecimal(subtotal, 0, 'COMMA', 0, 'POINT')}">¥30,000</span>
+            </div>
+            <div class="summary-row">
+                <span>送料</span>
+                <span>別途計算</span>
+            </div>
+            <div class="summary-row total">
+                <span>合計（税込）</span>
+                <span th:text="'¥' + ${#numbers.formatDecimal(total, 0, 'COMMA', 0, 'POINT')}">¥30,000</span>
+            </div>
+        </div>
+    </div>
+    
+    <div th:replace="~{layout/base :: footer}"></div>
+    
+    <script>
+        function increaseQuantity(button) {
+            const input = button.previousElementSibling;
+            input.value = parseInt(input.value) + 1;
+            updateCart(input);
+        }
+        function decreaseQuantity(button) {
+            const input = button.nextElementSibling;
+            if (parseInt(input.value) > 1) {
+                input.value = parseInt(input.value) - 1;
+                updateCart(input);
+            }
+        }
+        function updateCart(input) {
+            // カート更新の処理
+            console.log('Update cart item:', input.dataset.itemId, 'quantity:', input.value);
+        }
+        function deleteItem(itemId) {
+            if (confirm('この商品をカートから削除しますか？')) {
+                // 削除処理
+                console.log('Delete item:', itemId);
+            }
+        }
+    </script>
+</body>
+</html>
+

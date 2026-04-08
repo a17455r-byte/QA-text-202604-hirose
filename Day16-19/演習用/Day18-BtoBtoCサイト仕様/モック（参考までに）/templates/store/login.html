@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>店舗ログイン - ECモール</title>
+    <link rel="stylesheet" th:href="@{/css/common.css}">
+    <style>
+        .login-container {
+            max-width: 400px;
+            margin: 4rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        .login-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 1.5rem;
+        }
+        .login-links {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+        .login-links a {
+            color: #007bff;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div th:replace="~{layout/base :: header}"></div>
+    
+    <div class="login-container">
+        <h1 class="login-title">店舗ログイン</h1>
+        
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+        
+        <form th:action="@{/store/login}" method="post">
+            <div class="form-group">
+                <label class="form-label" for="email">メールアドレス</label>
+                <input type="email" id="email" name="email" class="form-control" required>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label" for="password">パスワード</label>
+                <input type="password" id="password" name="password" class="form-control" required>
+            </div>
+            
+            <button type="submit" class="btn btn-primary" style="width: 100%;">ログイン</button>
+        </form>
+        
+        <div class="login-links">
+            <a th:href="@{/store/password/reset}">パスワードを忘れた方</a>
+        </div>
+    </div>
+    
+    <div th:replace="~{layout/base :: footer}"></div>
+</body>
+</html>
+

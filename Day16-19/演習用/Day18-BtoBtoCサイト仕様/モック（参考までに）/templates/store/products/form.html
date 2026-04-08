@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${product != null} ? '商品編集' : '商品登録'">商品登録 - ECモール</title>
+    <link rel="stylesheet" th:href="@{/css/common.css}">
+    <style>
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .form-section {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        .section-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #007bff;
+        }
+        .image-upload {
+            border: 2px dashed #ddd;
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+        .variation-item {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div th:replace="~{layout/base :: header}"></div>
+    
+    <div class="container">
+        <div class="form-container">
+            <h1 th:text="${product != null} ? '商品編集' : '商品登録'">商品登録</h1>
+            
+            <form th:action="${product != null} ? @{/store/products/{id}/edit(id=${product.id})} : @{/store/products/new}" method="post" enctype="multipart/form-data" th:object="${productForm}">
+                <!-- 基本情報 -->
+                <div class="form-section">
+                    <h2 class="section-title">基本情報</h2>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="name">商品名</label>
+                        <input type="text" id="name" th:field="*{name}" class="form-control" required>
+                        <div th:if="${#fields.hasErrors('name')}" class="form-error" th:errors="*{name}"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="description">商品説明</label>
+                        <textarea id="description" th:field="*{description}" class="form-control" rows="5"></textarea>
+                        <div th:if="${#fields.hasErrors('description')}" class="form-error" th:errors="*{description}"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="category">カテゴリ</label>
+                        <select id="category" th:field="*{categoryId}" class="form-control" required>
+                            <option value="">選択してください</option>
+                            <option th:each="cat : ${categories}" th:value="${cat.id}" th:text="${cat.name}">カテゴリ</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="price">価格</label>
+                        <input type="number" id="price" th:field="*{price}" class="form-control" min="0" required>
+                        <div th:if="${#fields.hasErrors('price')}" class="form-error" th:errors="*{price}"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="stock">在庫数</label>
+                        <input type="number" id="stock" th:field="*{stock}" class="form-control" min="0" required>
+                        <div th:if="${#fields.hasErrors('stock')}" class="form-error" th:errors="*{stock}"></div>
+                    </div>
+                </div>
+                
+                <!-- 画像 -->
+                <div class="form-section">
+                    <h2 class="section-title">商品画像</h2>
+                    
+                    <div class="form-group">
+                        <label class="form-label">メイン画像</label>
+                        <div class="image-upload">
+                            <input type="file" name="mainImage" accept="image/*">
+                            <p>画像をアップロード</p>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">サブ画像</label>
+                        <div class="image-upload">
+                            <input type="file" name="subImages" accept="image/*" multiple>
+                            <p>複数の画像をアップロード可能</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- バリエーション -->
+                <div class="form-section">
+                    <h2 class="section-title">バリエーション設定</h2>
+                    <div id="variations">
+                        <div class="variation-item">
+                            <div class="form-group">
+                                <label class="form-label">バリエーション名（例: 色、サイズ）</label>
+                                <input type="text" name="variationName" class="form-control" placeholder="色">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">価格（任意）</label>
+                                <input type="number" name="variationPrice" class="form-control" placeholder="0">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">在庫数</label>
+                                <input type="number" name="variationStock" class="form-control" min="0" placeholder="0">
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-secondary" onclick="addVariation()">バリエーションを追加</button>
+                </div>
+                
+                <!-- 販売期間 -->
+                <div class="form-section">
+                    <h2 class="section-title">販売期間設定</h2>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="saleStartDate">販売開始日時</label>
+                        <input type="datetime-local" id="saleStartDate" th:field="*{saleStartDate}" class="form-control">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="saleEndDate">販売終了日時</label>
+                        <input type="datetime-local" id="saleEndDate" th:field="*{saleEndDate}" class="form-control">
+                    </div>
+                </div>
+                
+                <div style="display: flex; gap: 1rem;">
+                    <button type="submit" class="btn btn-primary">保存</button>
+                    <button type="submit" name="action" value="draft" class="btn btn-secondary">下書き保存</button>
+                    <a th:href="@{/store/products}" class="btn btn-secondary">キャンセル</a>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <div th:replace="~{layout/base :: footer}"></div>
+    
+    <script>
+        function addVariation() {
+            const variations = document.getElementById('variations');
+            const newVariation = variations.firstElementChild.cloneNode(true);
+            newVariation.querySelectorAll('input').forEach(input => input.value = '');
+            variations.appendChild(newVariation);
+        }
+    </script>
+</body>
+</html>
+

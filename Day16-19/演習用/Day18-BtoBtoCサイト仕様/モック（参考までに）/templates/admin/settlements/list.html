@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>精算管理 - ECモール管理</title>
+    <link rel="stylesheet" th:href="@{/css/common.css}">
+    <style>
+        .page-header {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+        .settlement-table {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.875rem;
+        }
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+        .status-confirmed {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+        .status-completed {
+            background: #d4edda;
+            color: #155724;
+        }
+    </style>
+</head>
+<body>
+    <div th:replace="~{layout/base :: header}"></div>
+    
+    <div class="container">
+        <div class="page-header">
+            <h1>精算管理</h1>
+        </div>
+        
+        <div class="settlement-table">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>店舗名</th>
+                        <th>精算月</th>
+                        <th>総売上</th>
+                        <th>手数料額</th>
+                        <th>精算額</th>
+                        <th>ステータス</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="settlement : ${settlements}">
+                        <td th:text="${settlement.store.name}">サンプル店舗</td>
+                        <td th:text="${settlement.settlementMonth}">2024年1月</td>
+                        <td th:text="'¥' + ${#numbers.formatDecimal(settlement.totalSales, 0, 'COMMA', 0, 'POINT')}">¥1,000,000</td>
+                        <td th:text="'¥' + ${#numbers.formatDecimal(settlement.commission, 0, 'COMMA', 0, 'POINT')}">¥100,000</td>
+                        <td th:text="'¥' + ${#numbers.formatDecimal(settlement.settlementAmount, 0, 'COMMA', 0, 'POINT')}">¥900,000</td>
+                        <td>
+                            <span class="status-badge" th:classappend="'status-' + ${settlement.status.toLowerCase()}" th:text="${settlement.status}">未確定</span>
+                        </td>
+                        <td>
+                            <button th:if="${settlement.status == 'PENDING'}" class="btn btn-success" th:onclick="'confirmSettlement(' + ${settlement.id} + ')'">確定</button>
+                            <button th:if="${settlement.status == 'CONFIRMED'}" class="btn btn-primary" th:onclick="'executeSettlement(' + ${settlement.id} + ')'">実行</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <div th:replace="~{layout/base :: footer}"></div>
+    
+    <script>
+        function confirmSettlement(id) {
+            if (confirm('この精算を確定しますか？')) {
+                // 確定処理
+                console.log('Confirm settlement:', id);
+            }
+        }
+        function executeSettlement(id) {
+            if (confirm('この精算を実行しますか？')) {
+                // 実行処理
+                console.log('Execute settlement:', id);
+            }
+        }
+    </script>
+</body>
+</html>
+

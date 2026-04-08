@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>マイページ - ECモール</title>
+    <link rel="stylesheet" th:href="@{/css/common.css}">
+    <style>
+        .mypage-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 2rem;
+        }
+        .mypage-sidebar {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+        }
+        .user-summary {
+            text-align: center;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 1.5rem;
+        }
+        .user-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        .user-rank {
+            display: inline-block;
+            background: #ffc107;
+            color: #333;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+        .user-points {
+            color: #007bff;
+            font-weight: bold;
+        }
+        .mypage-menu {
+            list-style: none;
+        }
+        .mypage-menu li {
+            margin-bottom: 0.5rem;
+        }
+        .mypage-menu a {
+            display: block;
+            padding: 0.75rem;
+            color: #333;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+        .mypage-menu a:hover {
+            background: #f8f9fa;
+        }
+        .mypage-menu a.active {
+            background: #007bff;
+            color: white;
+        }
+        .mypage-content {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+        }
+        .welcome-message {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        .quick-action-card {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .quick-action-card a {
+            color: #007bff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div th:replace="~{layout/base :: header}"></div>
+    
+    <div class="container">
+        <div class="mypage-container">
+            <!-- サイドバー -->
+            <aside class="mypage-sidebar">
+                <div class="user-summary">
+                    <div class="user-name" th:text="${user.name}">山田太郎</div>
+                    <div class="user-rank" th:text="${user.rank}">ゴールド会員</div>
+                    <div class="user-points" th:text="${user.points} + 'pt'">1,000pt</div>
+                </div>
+                
+                <ul class="mypage-menu">
+                    <li><a href="#" class="active">マイページTOP</a></li>
+                    <li><a th:href="@{/user/orders}">購入履歴</a></li>
+                    <li><a th:href="@{/user/favorites/products}">お気に入り商品</a></li>
+                    <li><a th:href="@{/user/favorites/stores}">お気に入り店舗</a></li>
+                    <li><a th:href="@{/user/profile}">登録情報</a></li>
+                    <li><a th:href="@{/user/addresses}">配送先住所</a></li>
+                    <li><a th:href="@{/user/payment-methods}">決済情報</a></li>
+                    <li><a th:href="@{/user/points}">ポイント履歴</a></li>
+                    <li><a th:href="@{/user/reviews}">レビュー一覧</a></li>
+                </ul>
+            </aside>
+            
+            <!-- メインコンテンツ -->
+            <main class="mypage-content">
+                <h1 class="welcome-message">ようこそ、<span th:text="${user.name}">山田太郎</span>さん</h1>
+                
+                <div class="card">
+                    <h2 class="card-title">会員情報サマリー</h2>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;">
+                        <div>
+                            <strong>氏名:</strong> <span th:text="${user.name}">山田太郎</span>
+                        </div>
+                        <div>
+                            <strong>メールアドレス:</strong> <span th:text="${user.email}">yamada@example.com</span>
+                        </div>
+                        <div>
+                            <strong>会員ランク:</strong> <span th:text="${user.rank}">ゴールド会員</span>
+                        </div>
+                        <div>
+                            <strong>保有ポイント:</strong> <span th:text="${user.points} + 'pt'">1,000pt</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="quick-actions">
+                    <div class="quick-action-card">
+                        <h3>購入履歴</h3>
+                        <p>過去の注文を確認</p>
+                        <a th:href="@{/user/orders}">見る</a>
+                    </div>
+                    <div class="quick-action-card">
+                        <h3>お気に入り商品</h3>
+                        <p>保存した商品を確認</p>
+                        <a th:href="@{/user/favorites/products}">見る</a>
+                    </div>
+                    <div class="quick-action-card">
+                        <h3>ポイント履歴</h3>
+                        <p>ポイントの利用状況</p>
+                        <a th:href="@{/user/points}">見る</a>
+                    </div>
+                    <div class="quick-action-card">
+                        <h3>登録情報</h3>
+                        <p>会員情報の編集</p>
+                        <a th:href="@{/user/profile}">編集</a>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    
+    <div th:replace="~{layout/base :: footer}"></div>
+</body>
+</html>
+

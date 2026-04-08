@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>商品管理 - ECモール</title>
+    <link rel="stylesheet" th:href="@{/css/common.css}">
+    <style>
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+        .filter-bar {
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+        }
+        .product-table {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .product-image-small {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.875rem;
+        }
+        .status-active {
+            background: #d4edda;
+            color: #155724;
+        }
+        .status-inactive {
+            background: #f8d7da;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+    <div th:replace="~{layout/base :: header}"></div>
+    
+    <div class="container">
+        <div class="page-header">
+            <h1>商品管理</h1>
+            <a th:href="@{/store/products/new}" class="btn btn-primary">新規登録</a>
+        </div>
+        
+        <div class="filter-bar">
+            <select class="form-control" style="width: auto;">
+                <option>すべて</option>
+                <option>販売中</option>
+                <option>販売停止</option>
+                <option>在庫切れ</option>
+            </select>
+        </div>
+        
+        <div class="product-table">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>画像</th>
+                        <th>商品名</th>
+                        <th>価格</th>
+                        <th>在庫数</th>
+                        <th>ステータス</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="product : ${products}">
+                        <td>
+                            <img th:src="@{/images/products/} + ${product.imageUrl}" alt="商品画像" class="product-image-small" th:onerror="this.src='/images/placeholder.png'">
+                        </td>
+                        <td th:text="${product.name}">商品名</td>
+                        <td th:text="'¥' + ${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT')}">¥10,000</td>
+                        <td th:text="${product.stock}">100</td>
+                        <td>
+                            <span class="status-badge" th:classappend="${product.status == 'ACTIVE'} ? 'status-active' : 'status-inactive'" th:text="${product.status}">販売中</span>
+                        </td>
+                        <td>
+                            <a th:href="@{/store/products/{id}/edit(id=${product.id})}" class="btn btn-secondary">編集</a>
+                            <button class="btn btn-danger" th:onclick="'deleteProduct(' + ${product.id} + ')'">削除</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <div th:replace="~{layout/base :: footer}"></div>
+</body>
+</html>
+

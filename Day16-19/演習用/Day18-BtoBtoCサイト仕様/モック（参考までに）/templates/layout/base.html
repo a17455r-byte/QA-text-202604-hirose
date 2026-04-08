@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${pageTitle != null ? pageTitle + ' - ECモール' : 'ECモール'}">ECモール</title>
+    <link rel="stylesheet" th:href="@{/css/common.css}">
+    <th:block th:fragment="additional-head"></th:block>
+</head>
+<body>
+    <!-- ヘッダー -->
+    <header class="header" th:fragment="header">
+        <div class="header-container">
+            <div class="header-logo">
+                <a th:href="@{/}">ECモール</a>
+            </div>
+            <div class="header-search">
+                <form th:action="@{/products}" method="get">
+                    <input type="text" name="keyword" placeholder="商品を検索" class="search-input">
+                    <button type="submit" class="search-button">検索</button>
+                </form>
+            </div>
+            <nav class="header-nav">
+                <ul>
+                    <li th:if="${session.user == null}">
+                        <a th:href="@{/login}">ログイン</a>
+                    </li>
+                    <li th:if="${session.user == null}">
+                        <a th:href="@{/register}">新規登録</a>
+                    </li>
+                    <li th:if="${session.user != null}">
+                        <a th:href="@{/user/mypage}">マイページ</a>
+                    </li>
+                    <li th:if="${session.user != null}">
+                        <a th:href="@{/cart}">カート</a>
+                    </li>
+                    <li th:if="${session.user != null}">
+                        <a th:href="@{/logout}">ログアウト</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- フッター -->
+    <footer class="footer" th:fragment="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>会社情報</h3>
+                <p>ECモール運営会社</p>
+            </div>
+            <div class="footer-section">
+                <h3>利用規約</h3>
+                <ul>
+                    <li><a href="#">利用規約</a></li>
+                    <li><a href="#">プライバシーポリシー</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>お問い合わせ</h3>
+                <p><a href="#">お問い合わせフォーム</a></p>
+            </div>
+        </div>
+        <div class="footer-copyright">
+            <p>&copy; 2024 ECモール. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script th:src="@{/js/common.js}"></script>
+    <th:block th:fragment="additional-scripts"></th:block>
+</body>
+</html>
+

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>出店申請一覧 - ECモール管理</title>
+    <link rel="stylesheet" th:href="@{/css/common.css}">
+    <style>
+        .page-header {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+        .application-table {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div th:replace="~{layout/base :: header}"></div>
+    
+    <div class="container">
+        <div class="page-header">
+            <h1>出店申請一覧</h1>
+        </div>
+        
+        <div class="application-table">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>店舗名</th>
+                        <th>会社名</th>
+                        <th>代表者名</th>
+                        <th>申請日時</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="application : ${applications}">
+                        <td th:text="${application.storeName}">サンプル店舗</td>
+                        <td th:text="${application.companyName}">サンプル株式会社</td>
+                        <td th:text="${application.representativeName}">山田太郎</td>
+                        <td th:text="${#temporals.format(application.applicationDate, 'yyyy/MM/dd HH:mm')}">2024/01/15 10:30</td>
+                        <td>
+                            <div class="action-buttons">
+                                <a th:href="@{/admin/stores/pending/{id}(id=${application.id})}" class="btn btn-secondary">詳細</a>
+                                <button class="btn btn-success" th:onclick="'approveApplication(' + ${application.id} + ')'">承認</button>
+                                <button class="btn btn-danger" th:onclick="'rejectApplication(' + ${application.id} + ')'">却下</button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <div th:replace="~{layout/base :: footer}"></div>
+    
+    <script>
+        function approveApplication(id) {
+            if (confirm('この出店申請を承認しますか？')) {
+                // 承認処理
+                console.log('Approve application:', id);
+            }
+        }
+        function rejectApplication(id) {
+            if (confirm('この出店申請を却下しますか？')) {
+                // 却下処理
+                console.log('Reject application:', id);
+            }
+        }
+    </script>
+</body>
+</html>
+

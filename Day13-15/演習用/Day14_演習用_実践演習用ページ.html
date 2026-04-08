@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM操作 実践演習用ページ - Day14</title>
+    <style>
+        body { font-family: sans-serif; max-width: 600px; margin: 2rem auto; padding: 0 1rem; }
+        header { background: #2c3e50; color: #fff; padding: 1rem; }
+        .element { padding: 0.5rem; margin: 1rem 0; border: 1px solid #bdc3c7; border-radius: 4px; }
+        .element.active { background: #e8f6f3; border-color: #1abc9c; }
+        #dynamic-area { min-height: 2rem; margin-top: 1rem; }
+        button { padding: 0.5rem 1rem; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>DOM操作 実践演習用</h1>
+    </header>
+    <main>
+        <form id="demo-form">
+            <label>入力: <input type="text" name="demo" placeholder="テキスト"></label>
+            <button type="button" id="add-btn">項目を追加</button>
+        </form>
+        <p><button type="button" id="event-check-btn">イベント確認用</button> ← ステップ3でこのボタンにコンソールからリスナーを追加し、クリックでログが出ることを確認します。</p>
+        <div class="element">class="element" の要素（ステップ2で .active を追加して確認）</div>
+        <div id="dynamic-area">ここに動的要素が追加されます</div>
+    </main>
+    <script>
+        // 動的要素の生成（createElement / appendChild）
+        document.addEventListener("DOMContentLoaded", function () {
+            var addBtn = document.querySelector("#add-btn");
+            var area = document.getElementById("dynamic-area");
+            var count = 0;
+            addBtn.addEventListener("click", function () {
+                count++;
+                var p = document.createElement("p");
+                p.textContent = "追加された項目 " + count;
+                p.className = "dynamic-item";
+                area.appendChild(p);
+            });
+        });
+    </script>
+</body>
+</html>
