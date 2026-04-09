@@ -21,38 +21,57 @@ def _clean_auth() -> None:
 def test_register_success() -> None:
     ok, msg = auth.register("alice", "secret123")
     assert ok is True
-    assert "登録" in msg
+    assert msg == "登録が完了しました。"
 
 
 def test_register_duplicate() -> None:
     auth.register("alice", "a")
     ok, msg = auth.register("alice", "b")
     assert ok is False
-    assert "登録済み" in msg
+    assert msg == "すでに登録済みのユーザー名です。"
 
 
 def test_register_empty_fields() -> None:
-    assert auth.register("", "x")[0] is False
-    assert auth.register("x", "")[0] is False
+    ok, msg = auth.register("", "x")
+    assert ok is False
+    assert msg == "ユーザー名とパスワードは必須です。"
+    ok, msg = auth.register("x", "")
+    assert ok is False
+    assert msg == "ユーザー名とパスワードは必須です。"
+    ok, msg = auth.register("", "")
+    assert ok is False
+    assert msg == "ユーザー名とパスワードは必須です。"
 
 
 def test_login_success() -> None:
     auth.register("bob", "mypass")
     ok, msg = auth.login("bob", "mypass")
     assert ok is True
-    assert "成功" in msg
+    assert msg == "ログインに成功しました。"
 
 
 def test_login_wrong_password() -> None:
     auth.register("bob", "mypass")
     ok, msg = auth.login("bob", "other")
     assert ok is False
-    assert "パスワード" in msg
+    assert msg == "パスワードが一致しません。"
 
 
 def test_login_unknown_user() -> None:
     ok, msg = auth.login("nobody", "x")
     assert ok is False
+    assert msg == "ユーザーが見つかりません。"
+
+
+def test_get_user_found() -> None:
+    auth.register("dave", "pw")
+    user = auth.get_user("dave")
+    assert user is not None
+    assert user["password"] == "pw"
+
+
+def test_get_user_not_found() -> None:
+    assert auth.get_user("nonexistent") is None
 
 
 def test_password_stored_plaintext_learning_example() -> None:
