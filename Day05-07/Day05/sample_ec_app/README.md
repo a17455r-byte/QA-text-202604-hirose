@@ -19,6 +19,7 @@
 ## 前提
 
 - Python 3.10 以降を推奨（型注解 `dict[str, ...]` 等を使用）
+- ターミナルはCommand promptを使用する
 
 ## セットアップ
 
@@ -32,7 +33,7 @@ python -m venv .venv
 **Windows (PowerShell):**
 
 ```powershell
-.\.venv\Scripts\Activate.ps1
+.\.venv\Scripts\activate.bat
 pip install -r requirements.txt
 ```
 
@@ -99,9 +100,9 @@ curl -s "http://127.0.0.1:5000/cart?username=alice"
 ### テストの実行
 
 プロジェクトルート（`sample_ec_app`）で:
-
+アプリは起動したまま別のターミナルで：
 ```bash
-pytest tests/
+py -m pytest tests/
 ```
 
 ## 注意（セキュリティ）
