@@ -36,6 +36,8 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
+`python` が見つからない／Store 案内が出る場合は、`py -m venv .venv` のように **Python Launcher（`py`）** を使うか、[CONTRIBUTING.md](./CONTRIBUTING.md) の「Windows で `python` が…」を参照してください（PATH 修正後は **Cursor の再起動**が必要なことがあります）。
+
 **macOS / Linux:**
 
 ```bash
