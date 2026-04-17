@@ -23,7 +23,7 @@ GitHub [Issue #24](https://github.com/BrexaSolvia/QA-text-202604-hirose/issues/2
 出力形式：Markdown形式で、各観点ごとに見出しと箇条書きを使用してください
 ```
 
-※ 分析対象として `../演習用/Day12_演習用_サンプルDB設計書.md` の全文を入力した想定で回答を作成しています。
+※ 分析対象として `../../演習用/Day12_演習用_サンプルDB設計書.md` の全文を入力した想定で回答を作成しています。
 
 ---
 
@@ -136,4 +136,4 @@ GitHub [Issue #24](https://github.com/BrexaSolvia/QA-text-202604-hirose/issues/2
 
 ---
 
-**参照**: `../演習用/Day12_演習用_サンプルDB設計書.md`
+**参照**: `../../演習用/Day12_演習用_サンプルDB設計書.md`
