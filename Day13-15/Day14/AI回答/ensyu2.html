@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DOM操作サンプル（QA演習用）</title>
+  <style>
+    body { font-family: sans-serif; max-width: 640px; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; }
+    section { margin-bottom: 2rem; padding: 1rem; border: 1px solid #ccc; border-radius: 8px; }
+    h2 { font-size: 1.1rem; margin-top: 0; }
+    label { display: block; margin-bottom: 0.5rem; }
+    input { width: 100%; max-width: 320px; padding: 0.35rem; margin-left: 0.5rem; }
+    button { margin-top: 0.5rem; padding: 0.5rem 1rem; cursor: pointer; }
+    pre { background: #f5f5f5; padding: 1rem; border-radius: 4px; white-space: pre-wrap; word-break: break-all; }
+    .hidden { display: none !important; }
+    #toggle-panel { margin-top: 0.75rem; padding: 1rem; background: #e8f4fc; border-radius: 4px; }
+    #qa-test-points { font-size: 0.9rem; color: #333; }
+    #qa-test-points ul { padding-left: 1.25rem; }
+  </style>
+</head>
+<body>
+  <h1>DOM操作サンプル</h1>
+
+  <!-- ① クリックでテキスト変更 -->
+  <section aria-labelledby="sec1">
+    <h2 id="sec1">1. ボタンでテキストを変更</h2>
+    <p id="display-text">ここのテキストが変わります。</p>
+    <button type="button" id="change-text-btn">テキストを変更</button>
+  </section>
+
+  <!-- ② フォーム入力の取得と表示 -->
+  <section aria-labelledby="sec2">
+    <h2 id="sec2">2. フォームの入力値を取得して表示</h2>
+    <form id="sample-form" novalidate>
+      <div class="form-row">
+        <label for="user-name">お名前</label>
+        <input type="text" id="user-name" name="name" autocomplete="name" placeholder="山田太郎">
+      </div>
+      <div class="form-row">
+        <label for="user-email">メール</label>
+        <input type="email" id="user-email" name="email" autocomplete="email" placeholder="example@mail.com">
+      </div>
+      <button type="button" id="show-values-btn">入力値を表示</button>
+    </form>
+    <p><strong>取得結果:</strong></p>
+    <pre id="output-area" role="status" aria-live="polite">（まだ表示していません）</pre>
+  </section>
+
+  <!-- ③ 表示 / 非表示の切り替え -->
+  <section aria-labelledby="sec3">
+    <h2 id="sec3">3. 要素の表示 / 非表示を切り替え</h2>
+    <button type="button" id="toggle-btn" aria-expanded="false" aria-controls="toggle-panel">
+      パネルを表示する
+    </button>
+    <div id="toggle-panel" class="hidden" hidden>
+      このブロックの表示・非表示が切り替わります。
+    </div>
+  </section>
+
+  <!-- テスト観点（教材・レビュー用。本番ページでは削除してもよい） -->
+  <section id="qa-test-points" aria-labelledby="sec-qa">
+    <h2 id="sec-qa">テスト観点の説明（QA）</h2>
+    <ul>
+      <li><strong>テキスト変更:</strong> 初回クリックで <code>#display-text</code> の内容が意図どおり更新されるか。連続クリックで破綻しないか。</li>
+      <li><strong>入力値表示:</strong> 空欄・通常文字・長文・メール形式以外の文字を入力し、取得結果が <code>#output-area</code> に正しく反映されるか（エスケープは <code>textContent</code> 利用のため HTML 注入は起きにくい）。</li>
+      <li><strong>表示切替:</strong> ボタン押下のたびにパネルの表示が切り替わるか。<code>aria-expanded</code> と実際の表示が一致するか。キーボード（Enter / Space）でも操作できるか。</li>
+      <li><strong>回帰:</strong> <code>id</code> 変更・要素削除時にスクリプトエラーが出ないか（コンソール確認）。</li>
+    </ul>
+  </section>
+
+  <script>
+(function () {
+  "use strict";
+
+  // ---------------------------------------------------------------------------
+  // DOM の準備が終わってから実行（script が body 末尾でも安全な書き方）
+  // ---------------------------------------------------------------------------
+  document.addEventListener("DOMContentLoaded", function () {
+
+    // ----- ① ボタンクリックでテキストを変更 -----
+    const changeTextBtn = document.getElementById("change-text-btn");
+    const displayText = document.getElementById("display-text");
+    // クリック回数を観測しやすくするためのカウンタ（要件の「変更」を明確にする）
+    let textChangeCount = 0;
+
+    changeTextBtn.addEventListener("click", function () {
+      textChangeCount += 1;
+      // textContent は HTML を解釈せず文字列として代入する（安全にテキストだけ更新）
+      displayText.textContent =
+        "ボタンが押されました（" + textChangeCount + "回目）。テキストは JavaScript で更新されています。";
+    });
+
+    // ----- ② フォームの入力値を取得して表示 -----
+    const showValuesBtn = document.getElementById("show-values-btn");
+    const userNameInput = document.getElementById("user-name");
+    const userEmailInput = document.getElementById("user-email");
+    const outputArea = document.getElementById("output-area");
+
+    showValuesBtn.addEventListener("click", function () {
+      // input の .value で現在の入力文字列を取得（空文字のときもそのまま）
+      const name = userNameInput.value;
+      const email = userEmailInput.value;
+      const lines = [
+        "お名前: " + name,
+        "メール: " + email
+      ];
+      outputArea.textContent = lines.join("\n");
+    });
+
+    // ----- ③ 要素の表示 / 非表示を切り替え -----
+    const toggleBtn = document.getElementById("toggle-btn");
+    const togglePanel = document.getElementById("toggle-panel");
+
+    toggleBtn.addEventListener("click", function () {
+      const isHidden = togglePanel.classList.contains("hidden");
+      if (isHidden) {
+        // 表示する: hidden クラスを外し、ネイティブの hidden 属性も外す
+        togglePanel.classList.remove("hidden");
+        togglePanel.removeAttribute("hidden");
+        toggleBtn.setAttribute("aria-expanded", "true");
+        toggleBtn.textContent = "パネルを隠す";
+      } else {
+        // 非表示にする
+        togglePanel.classList.add("hidden");
+        togglePanel.setAttribute("hidden", "");
+        toggleBtn.setAttribute("aria-expanded", "false");
+        toggleBtn.textContent = "パネルを表示する";
+      }
+    });
+  });
+})();
+  </script>
+</body>
+</html>
