@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>sougou2</title>
+    <style>
+        #disp-area{background-color: antiquewhite;
+        }
+    </style>
+</head>
+<body>
+    <div id ="hyouzi">ここの表示/非表示を切り替えたい</div>
+    <button id="button1">表示/非表示</button>
+    <hr>
+    フォームの入力値をリアルタイムコピー
+    <form>
+        入力：<input type ="text">
+    </form>
+    <hr>
+    コピーした値を表示するエリア
+    <div id="disp-area">     </div>
+    <ol>
+        <li>a</li>
+        <li>b</li>
+
+     </ol>
+     <input type ="text" name="listword"><br>
+     <button >リスト追加</button>
+     <script>
+        const toggleTarget = document.getElementById("hyouzi");
+        const toggleBtn    = document.getElementById("button1");
+        toggleBtn.addEventListener("click", () => {
+        if (toggleTarget.style.display === "none") {
+      toggleTarget.style.display = "block";
+      } else {
+      toggleTarget.style.display = "none";
+      }
+      });
+     </script>
+</body>
+</html>
