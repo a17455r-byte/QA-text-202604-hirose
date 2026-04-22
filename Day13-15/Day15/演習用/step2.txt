@@ -1,0 +1,10 @@
+1. ログインボタン
+[data-testid="login-button"]
+2. 商品検索ボックス
+[data-testid="product-search"]
+3. カートアイコン
+[data-testid="cart-icon"]
+4. 商品一覧の各商品カード
+[data-testid="product-list"]
+5. ページネーションの「次へ」ボタン
+[data-testid="pagination-next"]
