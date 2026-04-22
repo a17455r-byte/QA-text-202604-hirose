@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>商品一覧 - Day15 総合問題1用</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: sans-serif; margin: 0; padding: 0; background: #f5f5f5; }
+        .header { background: #2c3e50; color: #fff; padding: 1rem 2rem; display: flex; align-items: center; gap: 1.5rem; }
+        .header h1 { margin: 0; font-size: 1.25rem; }
+        .search-box { flex: 1; max-width: 400px; padding: 0.5rem; border: 1px solid #bdc3c7; border-radius: 4px; }
+        main { max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+        .product-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; list-style: none; padding: 0; margin: 0; }
+        .product-card { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 1rem; }
+        .product-title { font-weight: bold; margin: 0 0 0.5rem 0; }
+        .product-price { color: #27ae60; margin-bottom: 0.75rem; }
+        .btn-add-cart { padding: 0.5rem 1rem; background: #3498db; color: #fff; border: none; border-radius: 4px; cursor: pointer; width: 100%; }
+        .pagination { margin-top: 2rem; display: flex; justify-content: center; gap: 0.5rem; }
+        .pagination a, .pagination span { padding: 0.5rem 1rem; border: 1px solid #bdc3c7; border-radius: 4px; text-decoration: none; color: #333; }
+        .pagination .next { background: #3498db; color: #fff; border-color: #3498db; }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>Day15 総合問題1用 - 商品一覧</h1>
+        <input type="search" id="product-search" class="search-box" placeholder="商品を検索" aria-label="商品検索" data-testid="product-search">
+    </header>
+    <main>
+        <ul class="product-list" id="product-list" data-testid="product-list">
+            <li class="product-card" data-product-id="1">
+                <p class="product-title">商品A</p>
+                <p class="product-price">1,000円</p>
+                <button type="button" class="btn-add-cart" data-testid="add-to-cart">カートに追加</button>
+            </li>
+            <li class="product-card" data-product-id="2">
+                <p class="product-title">商品B</p>
+                <p class="product-price">2,000円</p>
+                <button type="button" class="btn-add-cart" data-testid="add-to-cart">カートに追加</button>
+            </li>
+            <li class="product-card" data-product-id="3">
+                <p class="product-title">商品C</p>
+                <p class="product-price">1,500円</p>
+                <button type="button" class="btn-add-cart" data-testid="add-to-cart">カートに追加</button>
+            </li>
+        </ul>
+        <nav class="pagination" aria-label="ページネーション" data-testid="pagination">
+            <span aria-current="page">1</span>
+            <a href="#" class="next" data-testid="pagination-next">次へ</a>
+        </nav>
+    </main>
+</body>
+</html>

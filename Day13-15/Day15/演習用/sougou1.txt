@@ -1,0 +1,14 @@
+商品カードのCSS Selector
+#product-list
+
+
+「カートに追加」ボタンのCSS Selector
+[data-testid="add-to-cart"]
+
+
+ページネーションの「次へ」ボタンのCSS Selector
+[data-testid="pagination-next"]
+
+
+検索ボックスのCSS Selector
+input .serch-box
