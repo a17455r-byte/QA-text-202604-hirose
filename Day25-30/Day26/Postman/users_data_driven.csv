@@ -1,0 +1,4 @@
+user_id,expected_status
+1,200
+2,200
+5,200
