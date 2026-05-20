@@ -1,0 +1,83 @@
+{
+	"id": "3f218584-c1ca-48e5-832b-d62a7e557f30",
+	"name": "JSONPlaceholder",
+	"timestamp": "2026-05-19T01:58:30.589Z",
+	"collection_id": "1023927-16ceb6f4-4835-4c72-a241-948aa422e6e5",
+	"folder_id": 0,
+	"environment_id": "1023927-f66e0155-4141-4f50-a834-651fceaf69de",
+	"totalPass": 6,
+	"delay": 0,
+	"persist": true,
+	"status": "finished",
+	"startedAt": "2026-05-19T01:58:29.979Z",
+	"totalFail": 0,
+	"results": [
+		{
+			"id": "87b0baeb-ad88-4643-a2e8-b449a8f0d1bb",
+			"name": "get-users",
+			"url": "https://jsonplaceholder.typicode.com/users",
+			"time": 13,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"[GET /users] ステータスコードが 200 である": true,
+				"[GET /users] レスポンス時間が 3000ms 以内": true,
+				"[GET /users] Content-Type が JSON である": true,
+				"[GET /users] レスポンスボディが JSON として解析できる": true,
+				"[GET /users] レスポンスは空でない配列である": true,
+				"[GET /users] 各要素に id / name / username / email がある": true
+			},
+			"testPassFailCounts": {
+				"[GET /users] ステータスコードが 200 である": {
+					"pass": 1,
+					"fail": 0
+				},
+				"[GET /users] レスポンス時間が 3000ms 以内": {
+					"pass": 1,
+					"fail": 0
+				},
+				"[GET /users] Content-Type が JSON である": {
+					"pass": 1,
+					"fail": 0
+				},
+				"[GET /users] レスポンスボディが JSON として解析できる": {
+					"pass": 1,
+					"fail": 0
+				},
+				"[GET /users] レスポンスは空でない配列である": {
+					"pass": 1,
+					"fail": 0
+				},
+				"[GET /users] 各要素に id / name / username / email がある": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				13
+			],
+			"allTests": [
+				{
+					"[GET /users] ステータスコードが 200 である": true,
+					"[GET /users] レスポンス時間が 3000ms 以内": true,
+					"[GET /users] Content-Type が JSON である": true,
+					"[GET /users] レスポンスボディが JSON として解析できる": true,
+					"[GET /users] レスポンスは空でない配列である": true,
+					"[GET /users] 各要素に id / name / username / email がある": true
+				}
+			]
+		}
+	],
+	"count": 1,
+	"totalTime": 13,
+	"collection": {
+		"requests": [
+			{
+				"id": "87b0baeb-ad88-4643-a2e8-b449a8f0d1bb",
+				"method": "GET"
+			}
+		]
+	}
+}
