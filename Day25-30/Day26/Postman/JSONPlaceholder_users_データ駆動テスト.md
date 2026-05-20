@@ -2,12 +2,14 @@
 
 API仕様: [JSONPlaceholder Guide](https://jsonplaceholder.typicode.com/guide.html)
 
-| 項目 | 値 |
-| :--- | :--- |
-| メソッド | GET |
-| URL | `{{base_url}}/users/{{user_id}}` |
+
+| 項目      | 値                                      |
+| ------- | -------------------------------------- |
+| メソッド    | GET                                    |
+| URL     | `{{base_url}}/users/{{user_id}}`       |
 | ベース URL | `https://jsonplaceholder.typicode.com` |
-| 認証 | 不要 |
+| 認証      | 不要                                     |
+
 
 Collection Runner で CSV の各行を1イテレーションとして実行し、`user_id` ごとに API を叩いて `expected_status` を検証します。
 
@@ -28,10 +30,12 @@ user_id,expected_status
 5,200
 ```
 
-| 列名 | 説明 |
-| :--- | :--- |
-| `user_id` | パス `/users/{id}` に渡す ID |
-| `expected_status` | 期待する HTTP ステータスコード |
+
+| 列名                | 説明                      |
+| ----------------- | ----------------------- |
+| `user_id`         | パス `/users/{id}` に渡す ID |
+| `expected_status` | 期待する HTTP ステータスコード      |
+
 
 ### 拡張例（任意）
 
@@ -53,18 +57,22 @@ user_id,expected_status,expected_name
 
 ### 2.1 Environment
 
-| 変数名 | 初期値 |
-| :--- | :--- |
-| `base_url` | `https://jsonplaceholder.typicode.com` |
-| `max_response_time_ms` | `3000`（任意） |
+
+| 変数名                    | 初期値                                    |
+| ---------------------- | -------------------------------------- |
+| `base_url`             | `https://jsonplaceholder.typicode.com` |
+| `max_response_time_ms` | `3000`（任意）                             |
+
 
 ### 2.2 リクエスト設定
 
-| 項目 | 設定値 |
-| :--- | :--- |
-| メソッド | GET |
-| URL | `{{base_url}}/users/{{user_id}}` |
+
+| 項目        | 設定値                                  |
+| --------- | ------------------------------------ |
+| メソッド      | GET                                  |
+| URL       | `{{base_url}}/users/{{user_id}}`     |
 | リクエスト名（例） | `GET users by user_id (Data Driven)` |
+
 
 **ポイント:** URL は `{{user_id}}` のままにし、Pre-request Script で CSV の値を環境変数 `user_id` に書き込みます。Runner 1行目ごとに URL が切り替わります。
 
@@ -227,24 +235,28 @@ if (expectedName) {
 2. 右上 **Run**（またはコレクション右クリック → **Run collection**）をクリック
 3. **Collection Runner** 画面で次を設定する
 
-| 設定項目 | 値 |
-| :--- | :--- |
-| **Select requests** | `GET users by user_id (Data Driven)` のみチェック |
-| **Environment** | `base_url` を登録した Environment を選択 |
-| **Iterations** | `3`（CSV 行数と同じ。未指定時は CSV 行数に合わせる） |
-| **Delay** | `0` ms（任意） |
-| **Data** | **Select File** → `users_data_driven.csv` を選択 |
 
-4. **Run JSONPlaceholder ...** をクリック
-5. 実行後、各イテレーションの Pass / Fail を確認する
+| 設定項目                | 値                                             |
+| ------------------- | --------------------------------------------- |
+| **Select requests** | `GET users by user_id (Data Driven)` のみチェック   |
+| **Environment**     | `base_url` を登録した Environment を選択              |
+| **Iterations**      | `3`（CSV 行数と同じ。未指定時は CSV 行数に合わせる）              |
+| **Delay**           | `0` ms（任意）                                    |
+| **Data**            | **Select File** → `users_data_driven.csv` を選択 |
+
+
+1. **Run JSONPlaceholder ...** をクリック
+2. 実行後、各イテレーションの Pass / Fail を確認する
 
 ### 5.2 期待される結果
 
-| Iteration | user_id | expected_status | 結果 |
-| :---: | :---: | :---: | :--- |
-| 1 | 1 | 200 | Pass（Leanne Graham） |
-| 2 | 2 | 200 | Pass（Ervin Howell） |
-| 3 | 5 | 200 | Pass（Chelsey Dietrich） |
+
+| Iteration | user_id | expected_status | 結果                     |
+| --------- | ------- | --------------- | ---------------------- |
+| 1         | 1       | 200             | Pass（Leanne Graham）    |
+| 2         | 2       | 200             | Pass（Ervin Howell）     |
+| 3         | 5       | 200             | Pass（Chelsey Dietrich） |
+
 
 **Tests passed:** イテレーション数 × テスト数（例: 3 イテレーション × 約 7 テスト = 21 passed）
 
@@ -255,21 +267,25 @@ if (expectedName) {
 
 ### 5.4 トラブルシューティング
 
-| 症状 | 原因と対処 |
-| :--- | :--- |
-| 全イテレーションで同じ `user_id` | Pre-request Script 未設定、または CSV 未選択 |
+
+| 症状                       | 原因と対処                                                                                  |
+| ------------------------ | -------------------------------------------------------------------------------------- |
+| 全イテレーションで同じ `user_id`    | Pre-request Script 未設定、または CSV 未選択                                                     |
 | `user_id is not defined` | URL が `{{user_id}}` になっているか、Pre-request で `pm.environment.set("user_id", ...)` しているか確認 |
-| Status が常に 200 想定で Fail | CSV の `expected_status` 列名の typo（`expected_status` であること） |
-| 404 行で Fail | 拡張 CSV で `999,404` を使う場合、Tests の異常系分岐（`expectedStatus !== 200`）が入っているか確認 |
+| Status が常に 200 想定で Fail  | CSV の `expected_status` 列名の typo（`expected_status` であること）                              |
+| 404 行で Fail              | 拡張 CSV で `999,404` を使う場合、Tests の異常系分岐（`expectedStatus !== 200`）が入っているか確認               |
+
 
 ---
 
 ## 6. ファイル一覧（本演習）
 
-| ファイル | 用途 |
-| :--- | :--- |
+
+| ファイル                                             | 用途                               |
+| ------------------------------------------------ | -------------------------------- |
 | [users_data_driven.csv](./users_data_driven.csv) | Collection Runner にインポートするテストデータ |
-| 本 Markdown | Pre-request / Tests のコピー元、実行手順 |
+| 本 Markdown                                       | Pre-request / Tests のコピー元、実行手順   |
+
 
 ---
 
@@ -283,8 +299,9 @@ if (expectedName) {
 
 ## 8. チェックリスト
 
-- [ ] `users_data_driven.csv` を Postman Runner の Data に設定した
-- [ ] Environment に `base_url` を設定した
-- [ ] リクエスト URL が `{{base_url}}/users/{{user_id}}` である
-- [ ] Pre-request Script / Tests を貼り付けた
-- [ ] Runner で 3 イテレーションすべて Pass した
+- `users_data_driven.csv` を Postman Runner の Data に設定した
+- Environment に `base_url` を設定した
+- リクエスト URL が `{{base_url}}/users/{{user_id}}` である
+- Pre-request Script / Tests を貼り付けた
+- Runner で 3 イテレーションすべて Pass した
+
