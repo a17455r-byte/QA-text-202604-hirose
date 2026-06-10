@@ -1,0 +1,347 @@
+﻿# A5:ER FORMAT:19
+# A5:ER ENCODING:UTF8
+# A5:ER Mk-1 Copyright © 2007 m.matsubara
+# A5:SQL Mk-2 Version 2.20.4 Copyright © 1997 - 2025 m.matsubara
+#  https://a5m2.mmatsubara.com
+
+[Manager]
+ProjectName=
+Author=
+MaxEntityRowShow=1000
+ReadOnlyRecommend=0
+Page=Main
+PageInfo="Main",7,"A3Landscape",$FFFFFF
+LogicalView=1
+DecodeDomain=0
+ViewModePageIndividually=1
+ViewMode=7
+ViewFormat=0
+UseNondependenceDashLine=0
+FontName=Tahoma
+FontSize=6
+PaperSize=A4Landscape
+HeaderLeft=
+HeaderCenter=
+HeaderRight=
+FooterLeft=
+FooterCenter=
+FooterRight=
+ShowPageoutRelation=1
+DefaultPkName=%0:s_PKC
+DefaultPkIndexName=%0:s_PKI
+DefaultIndexName=%0:s_IX%1:d
+DefaultFkName=%0:s_FK%1:d
+SqlSeparator=0
+UpperCaseKeyword=0
+ShowTag=1
+ShowCommonAttributes=0
+BugFixEntityWidth=1
+
+[Entity]
+PName=administrators
+LName=管理者
+Comment=
+TableInnerOption=
+TableOption=
+Page=MAIN
+Left=50
+Top=500
+Field="id","id","serial","NOT NULL",0,"","",$FFFFFFFF,""
+Field="名前","name","character varying(100)","NOT NULL",,"","",$FFFFFFFF,""
+Field="メールアドレス","email","character varying(100)","NOT NULL",,"","",$FFFFFFFF,""
+Field="パスワード","password","text","NOT NULL",,"","",$FFFFFFFF,""
+Field="削除フラグ","deleted","boolean","NOT NULL",,"false","",$FFFFFFFF,""
+Field="登録日時","created_at","timestamp(6) without time zone","NOT NULL",,"CURRENT_TIMESTAMP","",$FFFFFFFF,""
+Field="更新日時","updated_at","timestamp(6) without time zone","NOT NULL",,"CURRENT_TIMESTAMP","",$FFFFFFFF,""
+Index=administrators_email_key=2,email
+EffectMode=None
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20251217104341
+Position="MAIN",50,500,552,178
+ZOrder=-1
+
+[Entity]
+PName=items
+LName=商品
+Comment=
+TableInnerOption=
+TableOption=
+Page=MAIN
+Left=1150
+Top=650
+Field="id","id","serial","NOT NULL",0,"","",$FFFFFFFF,""
+Field="名前","name","text","NOT NULL",,"","",$FFFFFFFF,""
+Field="説明","description","text","NOT NULL",,"","",$FFFFFFFF,""
+Field="Mサイズの価格","price_m","integer","NOT NULL",,"","",$FFFFFFFF,""
+Field="Lサイズの価格","price_l","integer","NOT NULL",,"","",$FFFFFFFF,""
+Field="削除フラグ","deleted","boolean","NOT NULL",,"false","",$FFFFFFFF,""
+Field="登録者","created_by","integer","NOT NULL",,"","",$FFFFFFFF,""
+Field="更新者","updated_by","integer","NOT NULL",,"","",$FFFFFFFF,""
+Field="登録日時","created_at","timestamp(6) without time zone","NOT NULL",,"CURRENT_TIMESTAMP","",$FFFFFFFF,""
+Field="更新日時","updated_at","timestamp(6) without time zone","NOT NULL",,"CURRENT_TIMESTAMP","",$FFFFFFFF,""
+EffectMode=None
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20251217105524
+Position="MAIN",1150,650
+ZOrder=-2
+
+[Entity]
+PName=order_items
+LName=注文商品
+Comment=
+TableInnerOption=
+TableOption=
+Page=MAIN
+Left=500
+Top=800
+Field="id","id","serial","NOT NULL",0,"","",$FFFFFFFF,""
+Field="商品ID","item_id","integer","NOT NULL",,"","",$FFFFFFFF,""
+Field="注文ID","order_id","integer","NOT NULL",,"","",$FFFFFFFF,""
+Field="数量","quantity","integer","NOT NULL",,"","",$FFFFFFFF,""
+Field="サイズ","size","character varying(1)",,,"","",$FFFFFFFF,""
+EffectMode=None
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20251217105512
+Position="MAIN",500,800
+ZOrder=-3
+
+[Entity]
+PName=order_toppings
+LName=注文トッピング
+Comment=
+TableInnerOption=
+TableOption=
+Page=MAIN
+Left=550
+Top=1100
+Field="id","id","serial","NOT NULL",0,"","",$FFFFFFFF,""
+Field="トッピングID","topping_id","integer","NOT NULL",,"","",$FFFFFFFF,""
+Field="注文商品ID","order_item_id","integer","NOT NULL",,"","",$FFFFFFFF,""
+EffectMode=None
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20251217105501
+Position="MAIN",550,1100
+ZOrder=-4
+
+[Entity]
+PName=orders
+LName=注文
+Comment=
+TableInnerOption=
+TableOption=
+Page=MAIN
+Left=750
+Top=100
+Field="id","id","serial","NOT NULL",0,"","",$FFFFFFFF,""
+Field="ユーザーID","user_id","integer","NOT NULL",,"","",$FFFFFFFF,""
+Field="ステートタス","status","integer","NOT NULL",,"","",$FFFFFFFF,""
+Field="合計金額","total_price","integer","NOT NULL",,"","",$FFFFFFFF,""
+Field="注文日時","order_date","timestamp(6) without time zone",,,"","",$FFFFFFFF,""
+Field="宛先氏名","destination_name","character varying(100)",,,"","",$FFFFFFFF,""
+Field="宛先メールアドレス","destination_email","character varying(100)",,,"","",$FFFFFFFF,""
+Field="宛先郵便番号","destination_zipcode","character varying(8)",,,"","",$FFFFFFFF,""
+Field="宛先住所","destination_address","character varying(200)",,,"","",$FFFFFFFF,""
+Field="宛先電話番号","destination_tel","character varying(15)",,,"","",$FFFFFFFF,""
+Field="配達日時","delivery_time","timestamp(6) without time zone",,,"","",$FFFFFFFF,""
+Field="支払い方法","payment_method","integer",,,"","",$FFFFFFFF,""
+EffectMode=None
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20251217145137
+Position="MAIN",750,100
+ZOrder=-5
+
+[Entity]
+PName=toppings
+LName=トッピング
+Comment=
+TableInnerOption=
+TableOption=
+Page=MAIN
+Left=1150
+Top=1050
+Field="id","id","serial","NOT NULL",0,"","",$FFFFFFFF,""
+Field="名前","name","text","NOT NULL",,"","",$FFFFFFFF,""
+Field="Mサイズの価格","price_m","integer","NOT NULL",,"","",$FFFFFFFF,""
+Field="Lサイズの価格","price_l","integer","NOT NULL",,"","",$FFFFFFFF,""
+Field="削除フラグ","deleted","boolean","NOT NULL",,"false","",$FFFFFFFF,""
+Field="登録者","created_by","integer","NOT NULL",,"","",$FFFFFFFF,""
+Field="更新者","updated_by","integer","NOT NULL",,"","",$FFFFFFFF,""
+Field="登録日時","created_at","timestamp(6) without time zone","NOT NULL",,"CURRENT_TIMESTAMP","",$FFFFFFFF,""
+Field="更新日時","updated_at","timestamp(6) without time zone","NOT NULL",,"CURRENT_TIMESTAMP","",$FFFFFFFF,""
+EffectMode=None
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20251217105439
+Position="MAIN",1150,1050
+ZOrder=-6
+
+[Entity]
+PName=users
+LName=ユーザー
+Comment=
+TableInnerOption=
+TableOption=
+Page=MAIN
+Left=50
+Top=100
+Field="id","id","serial","NOT NULL",0,"","",$FFFFFFFF,""
+Field="名前","name","character varying(100)","NOT NULL",,"","",$FFFFFFFF,""
+Field="メールアドレス","email","character varying(100)","NOT NULL",,"","",$FFFFFFFF,""
+Field="パスワード","password","text","NOT NULL",,"","",$FFFFFFFF,""
+Field="郵便番号","zipcode","character varying(8)","NOT NULL",,"","",$FFFFFFFF,""
+Field="住所","address","character varying(200)","NOT NULL",,"","",$FFFFFFFF,""
+Field="電話番号","telephone","character varying(15)","NOT NULL",,"","",$FFFFFFFF,""
+Field="削除フラグ","deleted","boolean","NOT NULL",,"false","",$FFFFFFFF,""
+Field="登録日時","created_at","timestamp(6) without time zone","NOT NULL",,"CURRENT_TIMESTAMP","",$FFFFFFFF,""
+Field="更新日時","updated_at","timestamp(6) without time zone","NOT NULL",,"CURRENT_TIMESTAMP","",$FFFFFFFF,""
+Index=users_email_key=2,email
+EffectMode=None
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20251217105534
+Position="MAIN",50,100
+ZOrder=-7
+
+[Relation]
+Entity1=orders
+Entity2=order_items
+RelationType1=2
+RelationType2=3
+Fields1=id
+Fields2=order_id
+Cardinarity1=
+Cardinarity2=
+Position="MAIN",0,2398,6400,6103,R,R,""
+Dependence=0
+Caption=
+PName=
+LineMode=0
+Bar1=240
+Bar2=640
+Bar3=610
+TermPos1=R
+TermPos2=R
+ZOrder=-8
+
+[Relation]
+Entity1=order_items
+Entity2=order_toppings
+RelationType1=2
+RelationType2=3
+Fields1=id
+Fields2=order_item_id
+Cardinarity1=
+Cardinarity2=
+Position="MAIN",0,3500,8600,2535,R,R,""
+Dependence=0
+Caption=
+PName=
+LineMode=0
+Bar1=350
+Bar2=860
+Bar3=254
+TermPos1=R
+TermPos2=R
+ZOrder=-9
+
+[Comment]
+Comment=＜ステータス＞\n0：注文前\n1：未入金\n2：入金済\n3：発送済\n4：配達完了\n9：キャンセル
+FontName=メイリオ
+FontBold=0
+FontItalic=0
+FontUnderline=0
+FontSize=8
+FontColor=$000000
+LineColor=$000000
+BkColor=$FFFFFF
+Page=Main
+Left=1537
+Top=70
+ZOrder=1
+Width=261
+Height=324
+
+[Comment]
+Comment=＜支払い方法＞\n1：代金引換\n2：クレジットカード
+FontName=メイリオ
+FontBold=0
+FontItalic=0
+FontUnderline=0
+FontSize=8
+FontColor=$000000
+LineColor=$000000
+BkColor=$FFFFFF
+Page=Main
+Left=1539
+Top=416
+ZOrder=2
+Width=327
+Height=150
+
+[Relation]
+Entity1=users
+Entity2=orders
+RelationType1=2
+RelationType2=3
+Fields1=id
+Fields2=id
+Cardinarity1=
+Cardinarity2=
+Position="MAIN",0,4569,9097,3808,R,R,""
+Dependence=1
+Caption=
+PName=
+LineMode=0
+Bar1=457
+Bar2=910
+Bar3=381
+TermPos1=R
+TermPos2=R
+ZOrder=3
+
+[Relation]
+Entity1=items
+Entity2=order_items
+RelationType1=2
+RelationType2=3
+Fields1=id
+Fields2=id
+Cardinarity1=
+Cardinarity2=
+Position="MAIN",0,3443,6557,4032,R,R,""
+Dependence=1
+Caption=
+PName=
+LineMode=0
+Bar1=344
+Bar2=656
+Bar3=403
+TermPos1=R
+TermPos2=R
+ZOrder=5
+
+[Relation]
+Entity1=toppings
+Entity2=order_toppings
+RelationType1=2
+RelationType2=3
+Fields1=id
+Fields2=id
+Cardinarity1=
+Cardinarity2=
+Position="MAIN",0,4868,5132,4630,R,R,""
+Dependence=1
+Caption=
+PName=
+LineMode=0
+Bar1=487
+Bar2=513
+Bar3=463
+TermPos1=R
+TermPos2=R
+ZOrder=6

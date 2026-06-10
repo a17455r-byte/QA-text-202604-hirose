@@ -1,0 +1,816 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36" version="29.2.4" pages="2">
+  <diagram name="カレー改造計画" id="JP1K6cznsxQA_d2xDLEc">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="Pwqi6EGGov1wMqWRDGCs-0" />
+        <mxCell id="Pwqi6EGGov1wMqWRDGCs-1" parent="Pwqi6EGGov1wMqWRDGCs-0" />
+        <mxCell id="mdjwW-WRB-f7H7Vd3S3Q-8" parent="Pwqi6EGGov1wMqWRDGCs-1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;strokeColor=#FF0000;fillColor=#FFCCCC;movable=0;resizable=0;rotatable=0;deletable=0;editable=0;locked=1;connectable=0;" value="" vertex="1">
+          <mxGeometry height="1020" width="1339" x="-40" y="-87" as="geometry" />
+        </mxCell>
+        <mxCell id="mdjwW-WRB-f7H7Vd3S3Q-10" connectable="0" parent="Pwqi6EGGov1wMqWRDGCs-1" style="group;movable=0;resizable=0;rotatable=0;deletable=0;editable=0;locked=1;connectable=0;" value="" vertex="1">
+          <mxGeometry height="310" width="370" x="880" y="585" as="geometry" />
+        </mxCell>
+        <mxCell id="Pwqi6EGGov1wMqWRDGCs-3" parent="mdjwW-WRB-f7H7Vd3S3Q-10" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;strokeColor=#FF0000;movable=0;resizable=0;rotatable=0;deletable=0;editable=0;locked=1;connectable=0;" value="" vertex="1">
+          <mxGeometry height="310" width="370" as="geometry" />
+        </mxCell>
+        <mxCell id="Pwqi6EGGov1wMqWRDGCs-29" parent="mdjwW-WRB-f7H7Vd3S3Q-10" style="rounded=0;whiteSpace=wrap;html=1;" value="注文確認" vertex="1">
+          <mxGeometry height="57.23076923076923" width="120" x="20" y="23.846153846153847" as="geometry" />
+        </mxCell>
+        <mxCell id="Pwqi6EGGov1wMqWRDGCs-51" parent="mdjwW-WRB-f7H7Vd3S3Q-10" style="rounded=0;whiteSpace=wrap;html=1;" value="ユーザー情報&lt;br&gt;更新 / 退会" vertex="1">
+          <mxGeometry height="57.23076923076923" width="120" x="20" y="224.15384615384616" as="geometry" />
+        </mxCell>
+        <mxCell id="mdjwW-WRB-f7H7Vd3S3Q-52" parent="Pwqi6EGGov1wMqWRDGCs-1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;strokeColor=#00FF00;fillColor=#CCFFCC;" value="" vertex="1">
+          <mxGeometry height="140" width="470" x="11" y="930" as="geometry" />
+        </mxCell>
+        <mxCell id="mdjwW-WRB-f7H7Vd3S3Q-11" parent="Pwqi6EGGov1wMqWRDGCs-1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;strokeColor=#0000FF;fillColor=#CCE5FF;" value="" vertex="1">
+          <mxGeometry height="850" width="1199" x="11" y="1100" as="geometry" />
+        </mxCell>
+        <mxCell id="Pwqi6EGGov1wMqWRDGCs-6" edge="1" parent="Pwqi6EGGov1wMqWRDGCs-1" source="Pwqi6EGGov1wMqWRDGCs-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.75;exitY=1;exitDx=0;exitDy=0;" target="Pwqi6EGGov1wMqWRDGCs-20" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="170" y="570" />
+              <mxPoint x="290" y="570" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Pwqi6EGGov1wMqWRDGCs-7" connectable="0" parent="Pwqi6EGGov1wMqWRDGCs-6" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="ログイン（一般権限）" vertex="1">
+          <mxGeometry relative="1" x="-0.075" y="-3" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="AtUPuQXyUMpYP3BFqE8P-13" edge="1" parent="Pwqi6EGGov1wMqWRDGCs-1" source="Pwqi6EGGov1wMqWRDGCs-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.25;exitY=0;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;" target="Pwqi6EGGov1wMqWRDGCs-11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="AtUPuQXyUMpYP3BFqE8P-14" connectable="0" parent="AtUPuQXyUMpYP3BFqE8P-13" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];rotation=-90;" value="ユーザー登録はこちらから" vertex="1">
+          <mxGeometry relative="1" x="0.1526" y="3" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FkumdfoPQLOuRBsyRW6k-4" edge="1" parent="Pwqi6EGGov1wMqWRDGCs-1" source="Pwqi6EGGov1wMqWRDGCs-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.75;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="mdjwW-WRB-f7H7Vd3S3Q-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="7AWO0PlwFA2nI7vPJjLk-1" connectable="0" parent="FkumdfoPQLOuRBsyRW6k-4" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="パスワード忘れた方はこちらから" vertex="1">
+          <mxGeometry relative="1" x="-0.0964" y="2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Pwqi6EGGov1wMqWRDGCs-8" parent="Pwqi6EGGov1wMqWRDGCs-1" style="rounded=0;whiteSpace=wrap;html=1;" value="ログイン" vertex="1">
+          <mxGeometry height="60" width="120" x="80" y="485" as="geometry" />
+        </mxCell>
+        <mxCell id="AtUPuQXyUMpYP3BFqE8P-10" edge="1" parent="Pwqi6EGGov1wMqWRDGCs-1" source="Pwqi6EGGov1wMqWRDGCs-11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="Pwqi6EGGov1wMqWRDGCs-41">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="AtUPuQXyUMpYP3BFqE8P-12" connectable="0" parent="AtUPuQXyUMpYP3BFqE8P-10" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="メール送信" vertex="1">
+          <mxGeometry relative="1" x="0.0271" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Pwqi6EGGov1wMqWRDGCs-12" edge="1" parent="Pwqi6EGGov1wMqWRDGCs-1" source="Pwqi6EGGov1wMqWRDGCs-14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="Pwqi6EGGov1wMqWRDGCs-15" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Pwqi6EGGov1wMqWRDGCs-13" connectable="0" parent="Pwqi6EGGov1wMqWRDGCs-12" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="パスワードチェック" vertex="1">
+          <mxGeometry relative="1" x="-0.025" y="3" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Pwqi6EGGov1wMqWRDGCs-14" parent="Pwqi6EGGov1wMqWRDGCs-1" style="rounded=0;whiteSpace=wrap;html=1;" value="パスワード確認" vertex="1">
+          <mxGeometry height="60" width="120" x="80" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="Pwqi6EGGov1wMqWRDGCs-15" parent="Pwqi6EGGov1wMqWRDGCs-1" style="rounded=0;whiteSpace=wrap;html=1;" value="ユーザー登録" vertex="1">
+          <mxGeometry height="60" width="120" x="80" y="-60" as="geometry" />
+        </mxCell>
+        <mxCell id="Pwqi6EGGov1wMqWRDGCs-16" edge="1" parent="Pwqi6EGGov1wMqWRDGCs-1" source="Pwqi6EGGov1wMqWRDGCs-15" style="endArrow=classic;html=1;rounded=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="Pwqi6EGGov1wMqWRDGCs-8" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <Array as="points">
+              <mxPoint x="40" y="-30" />
+              <mxPoint x="40" y="280" />
+              <mxPoint x="40" y="515" />
+            </Array>
+            <mxPoint x="140" y="280" as="sourcePoint" />
+            <mxPoint x="190" y="230" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Pwqi6EGGov1wMqWRDGCs-17" connectable="0" parent="Pwqi6EGGov1wMqWRDGCs-16" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="登録" vertex="1">
+          <mxGeometry relative="1" x="-0.1143" y="-4" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Pwqi6EGGov1wMqWRDGCs-18" edge="1" parent="Pwqi6EGGov1wMqWRDGCs-1" source="Pwqi6EGGov1wMqWRDGCs-20" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="Pwqi6EGGov1wMqWRDGCs-23" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Pwqi6EGGov1wMqWRDGCs-19" connectable="0" parent="Pwqi6EGGov1wMqWRDGCs-18" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];rotation=90;fontSize=8;" value="商品をクリック" vertex="1">
+          <mxGeometry relative="1" x="-0.025" y="2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zXgfw0TAzS2qt0RO1jR1-20" edge="1" parent="Pwqi6EGGov1wMqWRDGCs-1" source="Pwqi6EGGov1wMqWRDGCs-20" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="Pwqi6EGGov1wMqWRDGCs-33">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Pwqi6EGGov1wMqWRDGCs-20" parent="Pwqi6EGGov1wMqWRDGCs-1" style="rounded=0;whiteSpace=wrap;html=1;" value="商品一覧&lt;div&gt;(ユーザー)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="120" x="230" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="Pwqi6EGGov1wMqWRDGCs-21" edge="1" parent="Pwqi6EGGov1wMqWRDGCs-1" source="Pwqi6EGGov1wMqWRDGCs-23" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="Pwqi6EGGov1wMqWRDGCs-26" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Pwqi6EGGov1wMqWRDGCs-22" connectable="0" parent="Pwqi6EGGov1wMqWRDGCs-21" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];rotation=90;" value="カートに入れる" vertex="1">
+          <mxGeometry relative="1" x="-0.075" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Pwqi6EGGov1wMqWRDGCs-23" parent="Pwqi6EGGov1wMqWRDGCs-1" style="rounded=0;whiteSpace=wrap;html=1;" value="商品詳細" vertex="1">
+          <mxGeometry height="60" width="120" x="430" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="Pwqi6EGGov1wMqWRDGCs-26" parent="Pwqi6EGGov1wMqWRDGCs-1" style="rounded=0;whiteSpace=wrap;html=1;" value="ショッピングカート" vertex="1">
+          <mxGeometry height="60" width="120" x="630" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="Pwqi6EGGov1wMqWRDGCs-37" edge="1" parent="Pwqi6EGGov1wMqWRDGCs-1" source="Pwqi6EGGov1wMqWRDGCs-26" style="endArrow=classic;html=1;rounded=0;entryX=1;entryY=0.75;entryDx=0;entryDy=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;" target="Pwqi6EGGov1wMqWRDGCs-8" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <Array as="points">
+              <mxPoint x="690" y="530" />
+            </Array>
+            <mxPoint x="510" y="640" as="sourcePoint" />
+            <mxPoint x="560" y="590" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Pwqi6EGGov1wMqWRDGCs-38" connectable="0" parent="Pwqi6EGGov1wMqWRDGCs-37" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="注文に進む（未ログイン時）" vertex="1">
+          <mxGeometry relative="1" x="0.1494" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Pwqi6EGGov1wMqWRDGCs-41" parent="Pwqi6EGGov1wMqWRDGCs-1" style="shape=document;whiteSpace=wrap;html=1;boundedLbl=1;" value="認証番号&lt;div&gt;記載メール&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="110" x="280" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="Pwqi6EGGov1wMqWRDGCs-42" edge="1" parent="Pwqi6EGGov1wMqWRDGCs-1" source="Pwqi6EGGov1wMqWRDGCs-11" style="endArrow=classic;html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="Pwqi6EGGov1wMqWRDGCs-14" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="520" y="310" as="sourcePoint" />
+            <mxPoint x="570" y="260" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Pwqi6EGGov1wMqWRDGCs-43" connectable="0" parent="Pwqi6EGGov1wMqWRDGCs-42" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="メール送信" vertex="1">
+          <mxGeometry relative="1" x="-0.1698" y="-2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Pwqi6EGGov1wMqWRDGCs-52" edge="1" parent="Pwqi6EGGov1wMqWRDGCs-1" source="Pwqi6EGGov1wMqWRDGCs-20" style="endArrow=classic;html=1;rounded=0;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" target="Pwqi6EGGov1wMqWRDGCs-51" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <Array as="points">
+              <mxPoint x="260" y="824" />
+            </Array>
+            <mxPoint x="460" y="710" as="sourcePoint" />
+            <mxPoint x="510" y="660" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Pwqi6EGGov1wMqWRDGCs-53" connectable="0" parent="Pwqi6EGGov1wMqWRDGCs-52" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="ヘッダーのユーザー名クリック" vertex="1">
+          <mxGeometry relative="1" x="0.1619" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zXgfw0TAzS2qt0RO1jR1-21" connectable="0" parent="Pwqi6EGGov1wMqWRDGCs-52" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="ヘッダーの注文履歴クリック" vertex="1">
+          <mxGeometry relative="1" x="0.1619" y="1" as="geometry">
+            <mxPoint x="10" y="-63" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="PxswnNUQJEr_CAiDKQ8_-8" edge="1" parent="Pwqi6EGGov1wMqWRDGCs-1" source="RlO82nhUIKSeCR5c2i8i-0" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="PxswnNUQJEr_CAiDKQ8_-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="PxswnNUQJEr_CAiDKQ8_-10" connectable="0" parent="PxswnNUQJEr_CAiDKQ8_-8" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="パスワード忘れた方はこちらから" vertex="1">
+          <mxGeometry relative="1" x="-0.1727" y="3" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="RlO82nhUIKSeCR5c2i8i-0" parent="Pwqi6EGGov1wMqWRDGCs-1" style="rounded=0;whiteSpace=wrap;html=1;" value="ログイン&lt;br&gt;（管理者）" vertex="1">
+          <mxGeometry height="60" width="120" x="50" y="1223" as="geometry" />
+        </mxCell>
+        <mxCell id="FkumdfoPQLOuRBsyRW6k-5" edge="1" parent="Pwqi6EGGov1wMqWRDGCs-1" source="mdjwW-WRB-f7H7Vd3S3Q-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;" target="99eaWx4OV9GhVMSpRfSH-0">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="7AWO0PlwFA2nI7vPJjLk-2" connectable="0" parent="FkumdfoPQLOuRBsyRW6k-5" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="メール送信" vertex="1">
+          <mxGeometry relative="1" x="0.0044" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="7AWO0PlwFA2nI7vPJjLk-5" edge="1" parent="Pwqi6EGGov1wMqWRDGCs-1" source="mdjwW-WRB-f7H7Vd3S3Q-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="Pwqi6EGGov1wMqWRDGCs-41">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="7AWO0PlwFA2nI7vPJjLk-6" connectable="0" parent="7AWO0PlwFA2nI7vPJjLk-5" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="メール送信" vertex="1">
+          <mxGeometry relative="1" x="-0.0311" y="2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mdjwW-WRB-f7H7Vd3S3Q-2" parent="Pwqi6EGGov1wMqWRDGCs-1" style="rounded=0;whiteSpace=wrap;html=1;" value="2段階認証確認" vertex="1">
+          <mxGeometry height="60" width="140" x="450" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="mdjwW-WRB-f7H7Vd3S3Q-25" parent="Pwqi6EGGov1wMqWRDGCs-1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontColor=#FF0000;" value="&lt;font style=&quot;color: rgb(0, 0, 255);&quot;&gt;要ログイン権限&lt;/font&gt;" vertex="1">
+          <mxGeometry height="30" width="100" x="830" y="1120" as="geometry" />
+        </mxCell>
+        <mxCell id="mdjwW-WRB-f7H7Vd3S3Q-27" parent="Pwqi6EGGov1wMqWRDGCs-1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontColor=#FF0000;" value="&lt;font style=&quot;color: rgb(0, 0, 153);&quot;&gt;&lt;b style=&quot;&quot;&gt;管理者モジュール&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="30" width="100" x="1050" y="1150" as="geometry" />
+        </mxCell>
+        <mxCell id="mdjwW-WRB-f7H7Vd3S3Q-28" parent="Pwqi6EGGov1wMqWRDGCs-1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontColor=#FF0000;" value="&lt;font style=&quot;color: rgb(204, 0, 0);&quot;&gt;&lt;b style=&quot;&quot;&gt;ユーザーモジュール&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="30" width="140" x="1350" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="Pwqi6EGGov1wMqWRDGCs-39" edge="1" parent="Pwqi6EGGov1wMqWRDGCs-1" source="Pwqi6EGGov1wMqWRDGCs-8" style="endArrow=classic;html=1;rounded=0;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="Pwqi6EGGov1wMqWRDGCs-29" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <Array as="points">
+              <mxPoint x="960" y="500" />
+            </Array>
+            <mxPoint x="510" y="640" as="sourcePoint" />
+            <mxPoint x="560" y="590" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Pwqi6EGGov1wMqWRDGCs-40" connectable="0" parent="Pwqi6EGGov1wMqWRDGCs-39" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="ログイン（「注文に進む」からの遷移時）" vertex="1">
+          <mxGeometry relative="1" x="-0.1098" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Pwqi6EGGov1wMqWRDGCs-24" edge="1" parent="Pwqi6EGGov1wMqWRDGCs-1" source="Pwqi6EGGov1wMqWRDGCs-26" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="Pwqi6EGGov1wMqWRDGCs-29" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Pwqi6EGGov1wMqWRDGCs-25" connectable="0" parent="Pwqi6EGGov1wMqWRDGCs-24" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];rotation=90;" value="注文に進む" vertex="1">
+          <mxGeometry relative="1" x="-0.05" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Pwqi6EGGov1wMqWRDGCs-59" parent="Pwqi6EGGov1wMqWRDGCs-1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontColor=#FF0000;" value="要ログイン権限" vertex="1">
+          <mxGeometry height="28.615384615384617" width="100" x="1110" y="569.9961538461539" as="geometry" />
+        </mxCell>
+        <mxCell id="mdjwW-WRB-f7H7Vd3S3Q-53" parent="Pwqi6EGGov1wMqWRDGCs-1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontColor=#FF0000;" value="&lt;font style=&quot;color: rgb(0, 153, 0);&quot;&gt;&lt;b style=&quot;&quot;&gt;コモンモジュール。。。？&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="30" width="140" x="481" y="985" as="geometry" />
+        </mxCell>
+        <mxCell id="FLP3plJqksaX-QJ2hEk1-0" parent="Pwqi6EGGov1wMqWRDGCs-1" style="text;html=1;whiteSpace=wrap;overflow=hidden;rounded=0;" value="&lt;h1 style=&quot;margin-top: 0px;&quot;&gt;想定の図なので必要に応じて各自で修正してください&lt;/h1&gt;" vertex="1">
+          <mxGeometry height="120" width="600" x="790" y="950" as="geometry" />
+        </mxCell>
+        <mxCell id="FkumdfoPQLOuRBsyRW6k-6" edge="1" parent="Pwqi6EGGov1wMqWRDGCs-1" source="99eaWx4OV9GhVMSpRfSH-0" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="FkumdfoPQLOuRBsyRW6k-0">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="7AWO0PlwFA2nI7vPJjLk-3" connectable="0" parent="FkumdfoPQLOuRBsyRW6k-6" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="パスワードチェック" vertex="1">
+          <mxGeometry relative="1" x="0.0267" y="2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="99eaWx4OV9GhVMSpRfSH-0" parent="Pwqi6EGGov1wMqWRDGCs-1" style="rounded=0;whiteSpace=wrap;html=1;" value="パスワード確認" vertex="1">
+          <mxGeometry height="60" width="140" x="450" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="7AWO0PlwFA2nI7vPJjLk-0" edge="1" parent="Pwqi6EGGov1wMqWRDGCs-1" source="FkumdfoPQLOuRBsyRW6k-0" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.25;entryDx=0;entryDy=0;" target="Pwqi6EGGov1wMqWRDGCs-8">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="610" y="-30" />
+              <mxPoint x="610" y="440" />
+              <mxPoint x="200" y="440" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="7AWO0PlwFA2nI7vPJjLk-4" connectable="0" parent="7AWO0PlwFA2nI7vPJjLk-0" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];rotation=-90;" value="パスワード変更" vertex="1">
+          <mxGeometry relative="1" x="-0.5608" as="geometry">
+            <mxPoint y="29" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FkumdfoPQLOuRBsyRW6k-0" parent="Pwqi6EGGov1wMqWRDGCs-1" style="rounded=0;whiteSpace=wrap;html=1;" value="パスワードリマインダー" vertex="1">
+          <mxGeometry height="60" width="140" x="450" y="-60" as="geometry" />
+        </mxCell>
+        <mxCell id="Pwqi6EGGov1wMqWRDGCs-11" parent="Pwqi6EGGov1wMqWRDGCs-1" style="rounded=0;whiteSpace=wrap;html=1;" value="2段階認証" vertex="1">
+          <mxGeometry height="60" width="120" x="80" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="PxswnNUQJEr_CAiDKQ8_-6" edge="1" parent="Pwqi6EGGov1wMqWRDGCs-1" source="PxswnNUQJEr_CAiDKQ8_-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="PxswnNUQJEr_CAiDKQ8_-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="PxswnNUQJEr_CAiDKQ8_-11" connectable="0" parent="PxswnNUQJEr_CAiDKQ8_-6" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="メール送信" vertex="1">
+          <mxGeometry relative="1" x="-0.048" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="PxswnNUQJEr_CAiDKQ8_-15" edge="1" parent="Pwqi6EGGov1wMqWRDGCs-1" source="PxswnNUQJEr_CAiDKQ8_-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="PxswnNUQJEr_CAiDKQ8_-14">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="PxswnNUQJEr_CAiDKQ8_-16" connectable="0" parent="PxswnNUQJEr_CAiDKQ8_-15" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="メール送信" vertex="1">
+          <mxGeometry relative="1" x="-0.0945" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="PxswnNUQJEr_CAiDKQ8_-1" parent="Pwqi6EGGov1wMqWRDGCs-1" style="rounded=0;whiteSpace=wrap;html=1;" value="2段階認証確認&lt;br&gt;（管理者）" vertex="1">
+          <mxGeometry height="60" width="140" x="70" y="1400" as="geometry" />
+        </mxCell>
+        <mxCell id="PxswnNUQJEr_CAiDKQ8_-7" edge="1" parent="Pwqi6EGGov1wMqWRDGCs-1" source="PxswnNUQJEr_CAiDKQ8_-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="PxswnNUQJEr_CAiDKQ8_-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="PxswnNUQJEr_CAiDKQ8_-12" connectable="0" parent="PxswnNUQJEr_CAiDKQ8_-7" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="パスワードチェック" vertex="1">
+          <mxGeometry relative="1" x="-0.1615" y="-2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="PxswnNUQJEr_CAiDKQ8_-2" parent="Pwqi6EGGov1wMqWRDGCs-1" style="rounded=0;whiteSpace=wrap;html=1;" value="パスワード確認&lt;br&gt;（管理者）" vertex="1">
+          <mxGeometry height="60" width="140" x="70" y="1560" as="geometry" />
+        </mxCell>
+        <mxCell id="PxswnNUQJEr_CAiDKQ8_-9" edge="1" parent="Pwqi6EGGov1wMqWRDGCs-1" source="PxswnNUQJEr_CAiDKQ8_-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="RlO82nhUIKSeCR5c2i8i-0">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="PxswnNUQJEr_CAiDKQ8_-13" connectable="0" parent="PxswnNUQJEr_CAiDKQ8_-9" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];rotation=-90;" value="パスワード変更" vertex="1">
+          <mxGeometry relative="1" x="0.21" y="-3" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="PxswnNUQJEr_CAiDKQ8_-3" parent="Pwqi6EGGov1wMqWRDGCs-1" style="rounded=0;whiteSpace=wrap;html=1;" value="パスワードリマインダー&lt;br&gt;（管理者）" vertex="1">
+          <mxGeometry height="60" width="140" x="70" y="1724" as="geometry" />
+        </mxCell>
+        <mxCell id="PxswnNUQJEr_CAiDKQ8_-14" parent="Pwqi6EGGov1wMqWRDGCs-1" style="shape=document;whiteSpace=wrap;html=1;boundedLbl=1;" value="認証番号&lt;div&gt;記載メール&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="110" x="260" y="1560" as="geometry" />
+        </mxCell>
+        <mxCell id="Pwqi6EGGov1wMqWRDGCs-2" parent="Pwqi6EGGov1wMqWRDGCs-1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;strokeColor=#0000FF;" value="" vertex="1">
+          <mxGeometry height="630" width="780" x="380" y="1210" as="geometry" />
+        </mxCell>
+        <mxCell id="mdjwW-WRB-f7H7Vd3S3Q-55" edge="1" parent="Pwqi6EGGov1wMqWRDGCs-1" source="Pwqi6EGGov1wMqWRDGCs-48" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="mdjwW-WRB-f7H7Vd3S3Q-0">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="690" y="1285" />
+              <mxPoint x="690" y="1350" />
+              <mxPoint x="980" y="1350" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mdjwW-WRB-f7H7Vd3S3Q-68" connectable="0" parent="mdjwW-WRB-f7H7Vd3S3Q-55" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="ユーザー管理" vertex="1">
+          <mxGeometry relative="1" x="-0.687" y="4" as="geometry">
+            <mxPoint x="-1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Pwqi6EGGov1wMqWRDGCs-48" parent="Pwqi6EGGov1wMqWRDGCs-1" style="rounded=0;whiteSpace=wrap;html=1;" value="商品一覧&lt;br&gt;（管理者&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;）&lt;/span&gt;" vertex="1">
+          <mxGeometry height="60" width="120" x="430" y="1240" as="geometry" />
+        </mxCell>
+        <mxCell id="Pwqi6EGGov1wMqWRDGCs-56" parent="Pwqi6EGGov1wMqWRDGCs-1" style="rounded=0;whiteSpace=wrap;html=1;" value="商品登録" vertex="1">
+          <mxGeometry height="60" width="120" x="980" y="1240" as="geometry" />
+        </mxCell>
+        <mxCell id="Pwqi6EGGov1wMqWRDGCs-57" parent="Pwqi6EGGov1wMqWRDGCs-1" style="rounded=0;whiteSpace=wrap;html=1;" value="商品編集" vertex="1">
+          <mxGeometry height="60" width="120" x="400" y="1430" as="geometry" />
+        </mxCell>
+        <mxCell id="mdjwW-WRB-f7H7Vd3S3Q-0" parent="Pwqi6EGGov1wMqWRDGCs-1" style="rounded=0;whiteSpace=wrap;html=1;" value="ユーザー管理" vertex="1">
+          <mxGeometry height="60" width="120" x="980" y="1340" as="geometry" />
+        </mxCell>
+        <mxCell id="mdjwW-WRB-f7H7Vd3S3Q-3" parent="Pwqi6EGGov1wMqWRDGCs-1" style="rounded=0;whiteSpace=wrap;html=1;" value="管理者登録" vertex="1">
+          <mxGeometry height="60" width="120" x="980" y="1450" as="geometry" />
+        </mxCell>
+        <mxCell id="mdjwW-WRB-f7H7Vd3S3Q-62" edge="1" parent="Pwqi6EGGov1wMqWRDGCs-1" source="Pwqi6EGGov1wMqWRDGCs-48" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="Pwqi6EGGov1wMqWRDGCs-57">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="460" y="1430" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mdjwW-WRB-f7H7Vd3S3Q-63" connectable="0" parent="mdjwW-WRB-f7H7Vd3S3Q-62" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="商品名" vertex="1">
+          <mxGeometry relative="1" x="0.1693" y="-2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Pwqi6EGGov1wMqWRDGCs-44" edge="1" parent="Pwqi6EGGov1wMqWRDGCs-1" source="Pwqi6EGGov1wMqWRDGCs-48" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" target="Pwqi6EGGov1wMqWRDGCs-56" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Pwqi6EGGov1wMqWRDGCs-45" connectable="0" parent="Pwqi6EGGov1wMqWRDGCs-44" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="商品登録" vertex="1">
+          <mxGeometry relative="1" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mdjwW-WRB-f7H7Vd3S3Q-65" edge="1" parent="Pwqi6EGGov1wMqWRDGCs-1" source="Pwqi6EGGov1wMqWRDGCs-48" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="mdjwW-WRB-f7H7Vd3S3Q-3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="520" y="1320" />
+              <mxPoint x="640" y="1320" />
+              <mxPoint x="640" y="1480" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mdjwW-WRB-f7H7Vd3S3Q-66" connectable="0" parent="mdjwW-WRB-f7H7Vd3S3Q-65" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="管理者登録" vertex="1">
+          <mxGeometry relative="1" x="-0.3302" y="3" as="geometry">
+            <mxPoint x="-3" y="-3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mdjwW-WRB-f7H7Vd3S3Q-69" edge="1" parent="Pwqi6EGGov1wMqWRDGCs-1" source="mdjwW-WRB-f7H7Vd3S3Q-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="mdjwW-WRB-f7H7Vd3S3Q-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="RlO82nhUIKSeCR5c2i8i-1" edge="1" parent="Pwqi6EGGov1wMqWRDGCs-1" source="RlO82nhUIKSeCR5c2i8i-0" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.146;entryDx=0;entryDy=0;entryPerimeter=0;" target="Pwqi6EGGov1wMqWRDGCs-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="RlO82nhUIKSeCR5c2i8i-2" connectable="0" parent="RlO82nhUIKSeCR5c2i8i-1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="ログイン（管理者権限）" vertex="1">
+          <mxGeometry relative="1" x="0.1716" y="-2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2PIarSOUXn0eAZEnVtmG-4" parent="Pwqi6EGGov1wMqWRDGCs-1" style="rounded=0;whiteSpace=wrap;html=1;" value="トッピング一覧" vertex="1">
+          <mxGeometry height="60" width="120" x="390" y="1600" as="geometry" />
+        </mxCell>
+        <mxCell id="2PIarSOUXn0eAZEnVtmG-5" parent="Pwqi6EGGov1wMqWRDGCs-1" style="rounded=0;whiteSpace=wrap;html=1;" value="トッピング登録" vertex="1">
+          <mxGeometry height="60" width="120" x="550.5" y="1600" as="geometry" />
+        </mxCell>
+        <mxCell id="2PIarSOUXn0eAZEnVtmG-6" parent="Pwqi6EGGov1wMqWRDGCs-1" style="rounded=0;whiteSpace=wrap;html=1;" value="トッピング編集" vertex="1">
+          <mxGeometry height="60" width="120" x="700" y="1600" as="geometry" />
+        </mxCell>
+        <mxCell id="zXgfw0TAzS2qt0RO1jR1-12" edge="1" parent="Pwqi6EGGov1wMqWRDGCs-1" source="Vwuu6TSmkbjAQ5aSdMqv-0" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;" target="Pwqi6EGGov1wMqWRDGCs-23">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zXgfw0TAzS2qt0RO1jR1-13" connectable="0" parent="zXgfw0TAzS2qt0RO1jR1-12" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="商品クリック" vertex="1">
+          <mxGeometry relative="1" x="-0.7228" as="geometry">
+            <mxPoint x="17" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Vwuu6TSmkbjAQ5aSdMqv-0" parent="Pwqi6EGGov1wMqWRDGCs-1" style="rounded=0;whiteSpace=wrap;html=1;" value="landing page&lt;br&gt;http://localhost:8082" vertex="1">
+          <mxGeometry height="60" width="120" x="30" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="Vwuu6TSmkbjAQ5aSdMqv-2" edge="1" parent="Pwqi6EGGov1wMqWRDGCs-1" source="Vwuu6TSmkbjAQ5aSdMqv-0" style="endArrow=classic;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="Pwqi6EGGov1wMqWRDGCs-20" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="280" y="600" as="sourcePoint" />
+            <mxPoint x="330" y="550" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zXgfw0TAzS2qt0RO1jR1-4" parent="Pwqi6EGGov1wMqWRDGCs-1" style="rounded=0;whiteSpace=wrap;html=1;" value="ランキング" vertex="1">
+          <mxGeometry height="40" width="90" x="430" y="545" as="geometry" />
+        </mxCell>
+        <mxCell id="zXgfw0TAzS2qt0RO1jR1-7" edge="1" parent="Pwqi6EGGov1wMqWRDGCs-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.187;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;fontSize=8;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="480.85" y="585.0000000000002" as="sourcePoint" />
+            <mxPoint x="480.78999999999985" y="610.0000000000002" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zXgfw0TAzS2qt0RO1jR1-9" connectable="0" parent="zXgfw0TAzS2qt0RO1jR1-7" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=5;" value="商品名をクリック" vertex="1">
+          <mxGeometry relative="1" x="-0.2285" as="geometry">
+            <mxPoint x="-1" y="-3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zXgfw0TAzS2qt0RO1jR1-5" edge="1" parent="Pwqi6EGGov1wMqWRDGCs-1" source="Pwqi6EGGov1wMqWRDGCs-20" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.75;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" target="zXgfw0TAzS2qt0RO1jR1-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zXgfw0TAzS2qt0RO1jR1-6" connectable="0" parent="zXgfw0TAzS2qt0RO1jR1-5" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=8;" value="ヘッダー&lt;div&gt;ランキングクリック&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.1636" y="-1" as="geometry">
+            <mxPoint x="36" y="-1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zXgfw0TAzS2qt0RO1jR1-10" edge="1" parent="Pwqi6EGGov1wMqWRDGCs-1" source="zXgfw0TAzS2qt0RO1jR1-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.75;exitDx=0;exitDy=0;entryX=0.913;entryY=0.023;entryDx=0;entryDy=0;entryPerimeter=0;" target="Pwqi6EGGov1wMqWRDGCs-20">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zXgfw0TAzS2qt0RO1jR1-11" connectable="0" parent="zXgfw0TAzS2qt0RO1jR1-10" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=6;" value="商品一覧に戻るクリック" vertex="1">
+          <mxGeometry relative="1" x="-0.0181" as="geometry">
+            <mxPoint x="12" y="-1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zXgfw0TAzS2qt0RO1jR1-17" edge="1" parent="Pwqi6EGGov1wMqWRDGCs-1" source="Vwuu6TSmkbjAQ5aSdMqv-0" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.75;exitY=0;exitDx=0;exitDy=0;entryX=0.101;entryY=1.031;entryDx=0;entryDy=0;entryPerimeter=0;" target="zXgfw0TAzS2qt0RO1jR1-4">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="120" y="600" />
+              <mxPoint x="439" y="600" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zXgfw0TAzS2qt0RO1jR1-18" connectable="0" parent="zXgfw0TAzS2qt0RO1jR1-17" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=7;" value="全ランキングを見るクリック" vertex="1">
+          <mxGeometry relative="1" x="-0.6102" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zXgfw0TAzS2qt0RO1jR1-19" edge="1" parent="Pwqi6EGGov1wMqWRDGCs-1" source="Pwqi6EGGov1wMqWRDGCs-30" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;" target="Vwuu6TSmkbjAQ5aSdMqv-0">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1130" y="710" />
+              <mxPoint x="60" y="710" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zXgfw0TAzS2qt0RO1jR1-22" connectable="0" parent="zXgfw0TAzS2qt0RO1jR1-19" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="トップ画面を表示クリック" vertex="1">
+          <mxGeometry relative="1" x="-0.003" y="2" as="geometry">
+            <mxPoint x="-1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Pwqi6EGGov1wMqWRDGCs-30" parent="Pwqi6EGGov1wMqWRDGCs-1" style="rounded=0;whiteSpace=wrap;html=1;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;" value="注文完了" vertex="1">
+          <mxGeometry height="57.23076923076923" width="120" x="1100" y="608.8461538461538" as="geometry" />
+        </mxCell>
+        <mxCell id="Pwqi6EGGov1wMqWRDGCs-27" edge="1" parent="Pwqi6EGGov1wMqWRDGCs-1" source="Pwqi6EGGov1wMqWRDGCs-29" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="Pwqi6EGGov1wMqWRDGCs-30" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Pwqi6EGGov1wMqWRDGCs-28" connectable="0" parent="Pwqi6EGGov1wMqWRDGCs-27" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];rotation=90;" value="この内容で注文する" vertex="1">
+          <mxGeometry relative="1" x="-0.075" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Pwqi6EGGov1wMqWRDGCs-36" parent="Pwqi6EGGov1wMqWRDGCs-1" style="rounded=0;whiteSpace=wrap;html=1;" value="注文詳細" vertex="1">
+          <mxGeometry height="57.23076923076923" width="120" x="1100" y="729.9992307692307" as="geometry" />
+        </mxCell>
+        <mxCell id="Pwqi6EGGov1wMqWRDGCs-31" edge="1" parent="Pwqi6EGGov1wMqWRDGCs-1" source="Pwqi6EGGov1wMqWRDGCs-33" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="Pwqi6EGGov1wMqWRDGCs-36" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Pwqi6EGGov1wMqWRDGCs-32" connectable="0" parent="Pwqi6EGGov1wMqWRDGCs-31" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];rotation=90;" value="注文詳細はこちら" vertex="1">
+          <mxGeometry relative="1" x="-0.125" y="-2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Pwqi6EGGov1wMqWRDGCs-33" parent="Pwqi6EGGov1wMqWRDGCs-1" style="rounded=0;whiteSpace=wrap;html=1;" value="注文履歴" vertex="1">
+          <mxGeometry height="57.23076923076923" width="120" x="900" y="729.9992307692307" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="改造前" id="4awtqduLFqy7KT3JYJIo">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="YTRbUqN0ixKTNuco30DS-68" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;strokeColor=#FF0000;" value="" vertex="1">
+          <mxGeometry height="210" width="370" x="80" y="910" as="geometry" />
+        </mxCell>
+        <mxCell id="YTRbUqN0ixKTNuco30DS-66" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;strokeColor=#FF0000;" value="" vertex="1">
+          <mxGeometry height="325" width="370" x="690" y="585" as="geometry" />
+        </mxCell>
+        <mxCell id="YTRbUqN0ixKTNuco30DS-8" edge="1" parent="1" source="YTRbUqN0ixKTNuco30DS-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="YTRbUqN0ixKTNuco30DS-7" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="YTRbUqN0ixKTNuco30DS-11" connectable="0" parent="YTRbUqN0ixKTNuco30DS-8" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="ユーザー登録はこちら" vertex="1">
+          <mxGeometry relative="1" x="0.1" y="3" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YTRbUqN0ixKTNuco30DS-19" edge="1" parent="1" source="YTRbUqN0ixKTNuco30DS-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="YTRbUqN0ixKTNuco30DS-18" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="YTRbUqN0ixKTNuco30DS-37" connectable="0" parent="YTRbUqN0ixKTNuco30DS-19" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="ログイン（一般権限）" vertex="1">
+          <mxGeometry relative="1" x="-0.075" y="-3" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="MnxFkVT_NHSh8RsPfprI-2" edge="1" parent="1" source="YTRbUqN0ixKTNuco30DS-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0;exitDx=0;exitDy=0;" target="MnxFkVT_NHSh8RsPfprI-1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="YTRbUqN0ixKTNuco30DS-6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="ログイン" vertex="1">
+          <mxGeometry height="60" width="120" x="110" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="YTRbUqN0ixKTNuco30DS-10" edge="1" parent="1" source="YTRbUqN0ixKTNuco30DS-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="YTRbUqN0ixKTNuco30DS-45" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="260" y="360" />
+              <mxPoint x="260" y="280" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YTRbUqN0ixKTNuco30DS-12" connectable="0" parent="YTRbUqN0ixKTNuco30DS-10" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="メール送信" vertex="1">
+          <mxGeometry relative="1" x="0.1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YTRbUqN0ixKTNuco30DS-7" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="2段階認証" vertex="1">
+          <mxGeometry height="60" width="120" x="110" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="YTRbUqN0ixKTNuco30DS-14" edge="1" parent="1" source="YTRbUqN0ixKTNuco30DS-9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="YTRbUqN0ixKTNuco30DS-13" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="YTRbUqN0ixKTNuco30DS-17" connectable="0" parent="YTRbUqN0ixKTNuco30DS-14" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="パスワードチェック" vertex="1">
+          <mxGeometry relative="1" x="-0.025" y="3" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YTRbUqN0ixKTNuco30DS-9" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="パスワード確認" vertex="1">
+          <mxGeometry height="60" width="120" x="110" y="164" as="geometry" />
+        </mxCell>
+        <mxCell id="YTRbUqN0ixKTNuco30DS-13" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="ユーザー登録" vertex="1">
+          <mxGeometry height="60" width="120" x="110" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="YTRbUqN0ixKTNuco30DS-15" edge="1" parent="1" source="YTRbUqN0ixKTNuco30DS-13" style="endArrow=classic;html=1;rounded=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="YTRbUqN0ixKTNuco30DS-6" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <Array as="points">
+              <mxPoint x="40" y="80" />
+              <mxPoint x="40" y="280" />
+              <mxPoint x="40" y="500" />
+            </Array>
+            <mxPoint x="140" y="280" as="sourcePoint" />
+            <mxPoint x="190" y="230" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YTRbUqN0ixKTNuco30DS-16" connectable="0" parent="YTRbUqN0ixKTNuco30DS-15" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="登録" vertex="1">
+          <mxGeometry relative="1" x="-0.1143" y="-4" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YTRbUqN0ixKTNuco30DS-21" edge="1" parent="1" source="YTRbUqN0ixKTNuco30DS-18" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="YTRbUqN0ixKTNuco30DS-20" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="YTRbUqN0ixKTNuco30DS-38" connectable="0" parent="YTRbUqN0ixKTNuco30DS-21" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];rotation=90;" value="商品をクリック" vertex="1">
+          <mxGeometry relative="1" x="-0.025" y="2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YTRbUqN0ixKTNuco30DS-18" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="商品一覧" vertex="1">
+          <mxGeometry height="60" width="120" x="110" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="YTRbUqN0ixKTNuco30DS-23" edge="1" parent="1" source="YTRbUqN0ixKTNuco30DS-20" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="YTRbUqN0ixKTNuco30DS-22" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="YTRbUqN0ixKTNuco30DS-39" connectable="0" parent="YTRbUqN0ixKTNuco30DS-23" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];rotation=90;" value="カートに入れる" vertex="1">
+          <mxGeometry relative="1" x="-0.075" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YTRbUqN0ixKTNuco30DS-20" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="商品詳細" vertex="1">
+          <mxGeometry height="60" width="120" x="310" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="YTRbUqN0ixKTNuco30DS-25" edge="1" parent="1" source="YTRbUqN0ixKTNuco30DS-22" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="YTRbUqN0ixKTNuco30DS-24" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="YTRbUqN0ixKTNuco30DS-40" connectable="0" parent="YTRbUqN0ixKTNuco30DS-25" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];rotation=90;" value="注文に進む" vertex="1">
+          <mxGeometry relative="1" x="-0.05" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YTRbUqN0ixKTNuco30DS-22" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="ショッピングカート" vertex="1">
+          <mxGeometry height="60" width="120" x="510" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="YTRbUqN0ixKTNuco30DS-27" edge="1" parent="1" source="YTRbUqN0ixKTNuco30DS-24" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="YTRbUqN0ixKTNuco30DS-26" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="YTRbUqN0ixKTNuco30DS-53" connectable="0" parent="YTRbUqN0ixKTNuco30DS-27" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];rotation=90;" value="この内容で注文する" vertex="1">
+          <mxGeometry relative="1" x="-0.075" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YTRbUqN0ixKTNuco30DS-24" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="注文確認" vertex="1">
+          <mxGeometry height="60" width="120" x="710" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="YTRbUqN0ixKTNuco30DS-26" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="注文完了" vertex="1">
+          <mxGeometry height="60" width="120" x="910" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="YTRbUqN0ixKTNuco30DS-36" edge="1" parent="1" source="YTRbUqN0ixKTNuco30DS-28" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="YTRbUqN0ixKTNuco30DS-35" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="YTRbUqN0ixKTNuco30DS-54" connectable="0" parent="YTRbUqN0ixKTNuco30DS-36" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];rotation=90;" value="注文詳細はこちら" vertex="1">
+          <mxGeometry relative="1" x="-0.125" y="-2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YTRbUqN0ixKTNuco30DS-28" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="注文履歴" vertex="1">
+          <mxGeometry height="60" width="120" x="710" y="720" as="geometry" />
+        </mxCell>
+        <mxCell id="YTRbUqN0ixKTNuco30DS-33" edge="1" parent="1" source="YTRbUqN0ixKTNuco30DS-18" style="endArrow=classic;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="YTRbUqN0ixKTNuco30DS-28" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <Array as="points">
+              <mxPoint x="170" y="750" />
+            </Array>
+            <mxPoint x="320" y="770" as="sourcePoint" />
+            <mxPoint x="370" y="720" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YTRbUqN0ixKTNuco30DS-34" connectable="0" parent="YTRbUqN0ixKTNuco30DS-33" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="注文履歴" vertex="1">
+          <mxGeometry relative="1" x="0.1548" y="-4" as="geometry">
+            <mxPoint y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YTRbUqN0ixKTNuco30DS-35" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="注文詳細" vertex="1">
+          <mxGeometry height="60" width="120" x="910" y="720" as="geometry" />
+        </mxCell>
+        <mxCell id="YTRbUqN0ixKTNuco30DS-41" edge="1" parent="1" source="YTRbUqN0ixKTNuco30DS-22" style="endArrow=classic;html=1;rounded=0;entryX=1;entryY=0.75;entryDx=0;entryDy=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;" target="YTRbUqN0ixKTNuco30DS-6" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <Array as="points">
+              <mxPoint x="570" y="515" />
+            </Array>
+            <mxPoint x="510" y="640" as="sourcePoint" />
+            <mxPoint x="560" y="590" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YTRbUqN0ixKTNuco30DS-42" connectable="0" parent="YTRbUqN0ixKTNuco30DS-41" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="注文に進む（未ログイン時）" vertex="1">
+          <mxGeometry relative="1" x="0.1494" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YTRbUqN0ixKTNuco30DS-43" edge="1" parent="1" source="YTRbUqN0ixKTNuco30DS-6" style="endArrow=classic;html=1;rounded=0;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="YTRbUqN0ixKTNuco30DS-24" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <Array as="points">
+              <mxPoint x="770" y="485" />
+            </Array>
+            <mxPoint x="510" y="640" as="sourcePoint" />
+            <mxPoint x="560" y="590" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YTRbUqN0ixKTNuco30DS-44" connectable="0" parent="YTRbUqN0ixKTNuco30DS-43" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="ログイン（「注文に進む」からの遷移時）" vertex="1">
+          <mxGeometry relative="1" x="-0.1098" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YTRbUqN0ixKTNuco30DS-45" parent="1" style="shape=document;whiteSpace=wrap;html=1;boundedLbl=1;" value="認証番号&lt;div&gt;記載メール&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="110" x="290" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="YTRbUqN0ixKTNuco30DS-47" edge="1" parent="1" source="YTRbUqN0ixKTNuco30DS-7" style="endArrow=classic;html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="YTRbUqN0ixKTNuco30DS-9" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="520" y="310" as="sourcePoint" />
+            <mxPoint x="570" y="260" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YTRbUqN0ixKTNuco30DS-48" connectable="0" parent="YTRbUqN0ixKTNuco30DS-47" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="メール送信" vertex="1">
+          <mxGeometry relative="1" x="-0.1698" y="-2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YTRbUqN0ixKTNuco30DS-61" edge="1" parent="1" source="YTRbUqN0ixKTNuco30DS-50" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="YTRbUqN0ixKTNuco30DS-60" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="YTRbUqN0ixKTNuco30DS-64" connectable="0" parent="YTRbUqN0ixKTNuco30DS-61" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="商品登録" vertex="1">
+          <mxGeometry relative="1" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YTRbUqN0ixKTNuco30DS-63" edge="1" parent="1" source="YTRbUqN0ixKTNuco30DS-50" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="YTRbUqN0ixKTNuco30DS-62" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="YTRbUqN0ixKTNuco30DS-65" connectable="0" parent="YTRbUqN0ixKTNuco30DS-63" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="商品をクリック" vertex="1">
+          <mxGeometry relative="1" x="-0.0312" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YTRbUqN0ixKTNuco30DS-50" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="商品一覧&lt;br&gt;（管理者用）" vertex="1">
+          <mxGeometry height="60" width="120" x="110" y="920" as="geometry" />
+        </mxCell>
+        <mxCell id="YTRbUqN0ixKTNuco30DS-51" edge="1" parent="1" source="YTRbUqN0ixKTNuco30DS-6" style="endArrow=classic;html=1;rounded=0;exitX=0;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="YTRbUqN0ixKTNuco30DS-50" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <Array as="points">
+              <mxPoint x="40" y="515" />
+              <mxPoint x="40" y="710" />
+              <mxPoint x="40" y="950" />
+            </Array>
+            <mxPoint x="550" y="750" as="sourcePoint" />
+            <mxPoint x="600" y="700" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fff14vOF2ejPF4_Db8cL-1" connectable="0" parent="YTRbUqN0ixKTNuco30DS-51" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="ログイン&lt;div&gt;（管理者権限）&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.0296" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YTRbUqN0ixKTNuco30DS-52" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="ユーザー情報&lt;br&gt;更新 / 退会" vertex="1">
+          <mxGeometry height="60" width="120" x="710" y="820" as="geometry" />
+        </mxCell>
+        <mxCell id="YTRbUqN0ixKTNuco30DS-55" edge="1" parent="1" source="YTRbUqN0ixKTNuco30DS-18" style="endArrow=classic;html=1;rounded=0;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" target="YTRbUqN0ixKTNuco30DS-52" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <Array as="points">
+              <mxPoint x="140" y="835" />
+            </Array>
+            <mxPoint x="460" y="710" as="sourcePoint" />
+            <mxPoint x="510" y="660" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YTRbUqN0ixKTNuco30DS-57" connectable="0" parent="YTRbUqN0ixKTNuco30DS-55" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="ヘッダーのユーザー名クリック" vertex="1">
+          <mxGeometry relative="1" x="0.1619" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YTRbUqN0ixKTNuco30DS-58" edge="1" parent="1" source="YTRbUqN0ixKTNuco30DS-50" style="endArrow=classic;html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;" target="YTRbUqN0ixKTNuco30DS-52" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <Array as="points">
+              <mxPoint x="170" y="865" />
+            </Array>
+            <mxPoint x="460" y="710" as="sourcePoint" />
+            <mxPoint x="680" y="890" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YTRbUqN0ixKTNuco30DS-59" connectable="0" parent="YTRbUqN0ixKTNuco30DS-58" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="ヘッダーの管理者名クリック" vertex="1">
+          <mxGeometry relative="1" x="0.2" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YTRbUqN0ixKTNuco30DS-60" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="商品登録" vertex="1">
+          <mxGeometry height="60" width="120" x="310" y="920" as="geometry" />
+        </mxCell>
+        <mxCell id="YTRbUqN0ixKTNuco30DS-62" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="商品編集" vertex="1">
+          <mxGeometry height="60" width="120" x="110" y="1044" as="geometry" />
+        </mxCell>
+        <mxCell id="YTRbUqN0ixKTNuco30DS-67" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontColor=#FF0000;" value="要ログイン" vertex="1">
+          <mxGeometry height="30" width="100" x="910" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="YTRbUqN0ixKTNuco30DS-69" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontColor=#FF0000;" value="要管理者権限" vertex="1">
+          <mxGeometry height="30" width="100" x="300" y="883" as="geometry" />
+        </mxCell>
+        <mxCell id="MnxFkVT_NHSh8RsPfprI-4" edge="1" parent="1" source="MnxFkVT_NHSh8RsPfprI-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="MnxFkVT_NHSh8RsPfprI-3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="MnxFkVT_NHSh8RsPfprI-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="２段階認証確認" vertex="1">
+          <mxGeometry height="60" width="140" x="420" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="MnxFkVT_NHSh8RsPfprI-7" edge="1" parent="1" source="MnxFkVT_NHSh8RsPfprI-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="MnxFkVT_NHSh8RsPfprI-6" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="MnxFkVT_NHSh8RsPfprI-3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="パスワード確認" vertex="1">
+          <mxGeometry height="60" width="140" x="420" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="MnxFkVT_NHSh8RsPfprI-5" connectable="0" parent="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="パスワードを忘れた方はこちら" vertex="1">
+          <mxGeometry x="345" y="450" as="geometry">
+            <mxPoint x="4" y="-1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="MnxFkVT_NHSh8RsPfprI-6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="パスワードリマインダー" vertex="1">
+          <mxGeometry height="60" width="140" x="420" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="MnxFkVT_NHSh8RsPfprI-8" connectable="0" parent="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];rotation=0;" value="メールアドレス入力" vertex="1">
+          <mxGeometry x="490" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="MnxFkVT_NHSh8RsPfprI-9" connectable="0" parent="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];rotation=0;" value="4桁のパスワードを入力" vertex="1">
+          <mxGeometry x="490" y="194" as="geometry" />
+        </mxCell>
+        <mxCell id="MnxFkVT_NHSh8RsPfprI-12" edge="1" parent="1" source="MnxFkVT_NHSh8RsPfprI-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0;entryDx=0;entryDy=0;" target="YTRbUqN0ixKTNuco30DS-6" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="650" y="130" />
+              <mxPoint x="650" y="470" />
+            </Array>
+            <mxPoint x="480" y="160" as="sourcePoint" />
+            <mxPoint x="640" y="460" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
